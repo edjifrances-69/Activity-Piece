@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Activity Piece — Grand Line Learning Log</title>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -337,6 +338,10 @@
           </button>
         </div>
 
+        <button type="button" onclick="exportAllMedia()" id="exportMediaBtn" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm shadow-lg transition active:scale-95">
+          <i class="fa-solid fa-file-export"></i>
+          <span>Export Media</span>
+        </button>
         <button type="button" onclick="openAddMediaModal()" id="addMediaCtaBtn" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-bold text-sm shadow-lg transition active:scale-95">
           <i class="fa-solid fa-plus-circle"></i>
           <span id="addMediaCtaText">Add Picture Activity</span>
@@ -1929,5 +1934,102 @@
 
     document.addEventListener('DOMContentLoaded', initApp);
   </script>
+
+<script>
+  // Export locally saved Activity Piece media without deleting or changing it.
+  async function exportAllMedia() {
+    const button = document.getElementById('exportMediaBtn');
+    const original = button ? button.innerHTML : '';
+    try {
+      if (typeof JSZip === 'undefined') {
+        alert('The ZIP library did not load. Please check your internet connection and refresh the page.');
+        return;
+      }
+      if (button) {
+        button.disabled = true;
+        button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Preparing export...</span>';
+      }
+
+      const records = await getAllMediaRecords();
+      const zip = new JSZip();
+      const manifest = [];
+      let exportedCount = 0;
+
+      for (let i = 0; i < records.length; i++) {
+        const item = records[i] || {};
+        const raw = item.dataUrl || (typeof item.url === 'string' && item.url.startsWith('data:') ? item.url : '');
+        const entry = {
+          lessonId: item.lessonId ?? null,
+          type: item.type || 'unknown',
+          title: item.title || `Media ${i + 1}`,
+          description: item.description || '',
+          sourceType: item.sourceType || '',
+          url: (!raw && item.url) ? item.url : '',
+          path: ''
+        };
+
+        if (raw && raw.startsWith('data:')) {
+          const match = raw.match(/^data:([^;,]+)?(;base64)?,(.*)$/s);
+          if (match) {
+            const mime = match[1] || 'application/octet-stream';
+            const extMap = {
+              'image/jpeg':'jpg','image/png':'png','image/gif':'gif','image/webp':'webp','image/svg+xml':'svg',
+              'video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov','video/ogg':'ogv'
+            };
+            const ext = extMap[mime] || (mime.split('/')[1] || 'bin').replace(/[^a-z0-9]/gi, '');
+            const safeTitle = String(entry.title).replace(/[^a-z0-9_-]+/gi, '_').slice(0, 50) || `media_${i+1}`;
+            const path = `media/lesson-${entry.lessonId || 'unknown'}/${String(i+1).padStart(3,'0')}_${safeTitle}.${ext}`;
+            let bytes;
+            if (match[2]) {
+              const binary = atob(match[3]);
+              bytes = new Uint8Array(binary.length);
+              for (let j = 0; j < binary.length; j++) bytes[j] = binary.charCodeAt(j);
+            } else {
+              bytes = new TextEncoder().encode(decodeURIComponent(match[3]));
+            }
+            zip.file(path, bytes);
+            entry.path = path;
+            entry.url = '';
+            exportedCount++;
+          }
+        }
+        manifest.push(entry);
+      }
+
+      if (exportedCount === 0 && manifest.length === 0) {
+        alert('No saved media records were found in this browser. Make sure you opened the published Activity Piece website on the laptop where your pictures and videos appear.');
+        return;
+      }
+
+      zip.file('manifest.json', JSON.stringify(manifest, null, 2));
+      zip.file('README.txt',
+        'Activity Piece media export\\n\\n' +
+        'The media files in the media/ folder were exported from this browser. ' +
+        'manifest.json contains their lesson, title, description, and file path. ' +
+        'Items that were added as external links remain listed by URL and are not downloaded.\\n'
+      );
+
+      const blob = await zip.generateAsync({type: 'blob'});
+      const link = document.createElement('a');
+      const objectUrl = URL.createObjectURL(blob);
+      link.href = objectUrl;
+      link.download = 'Activity-Piece-Media-Export.zip';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 30000);
+      alert(`Export ready! ${exportedCount} uploaded file(s) were added to Activity-Piece-Media-Export.zip. Your original saved media has not been deleted.`);
+    } catch (error) {
+      console.error('Activity Piece export failed:', error);
+      alert('The export could not be completed: ' + (error && error.message ? error.message : error));
+    } finally {
+      if (button) {
+        button.disabled = false;
+        button.innerHTML = original;
+      }
+    }
+  }
+</script>
+
 </body>
 </html>
