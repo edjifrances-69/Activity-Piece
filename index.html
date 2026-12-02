@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activity Piece — Grand Line Learning Log</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Nunito:wght@400;600;700;800&family=Pirata+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              pirate: ['"Pirata One"', '"Cinzel"', 'Georgia', 'serif'],
+              sans: ['"Nunito"', 'system-ui', '-apple-system', 'sans-serif'],
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #061529;
+      background-image:
+        radial-gradient(circle at 18% 18%, rgba(14, 116, 144, 0.2) 0%, transparent 45%),
+        radial-gradient(circle at 82% 82%, rgba(220, 38, 38, 0.16) 0%, transparent 45%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 2px, transparent 2px, transparent 10px);
+      color: #f6ecd4;
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    }
+
+    .font-pirate {
+      font-family: 'Pirata One', 'Cinzel', Georgia, serif;
+    }
+
+    .parchment-card {
+      background: linear-gradient(145deg, #fbf4e4 0%, #f0dfc0 100%);
+      color: #2d1e10;
+      border: 2px solid #c59b5f;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), inset 0 0 28px rgba(180, 130, 70, 0.22);
+    }
+
+    .imu-shadow-box {
+      background: radial-gradient(circle at top right, #2a0408 0%, #090306 65%, #000000 100%);
+      border: 2px solid #7f1d1d;
+      box-shadow: 0 0 28px rgba(220, 38, 38, 0.32), inset 0 0 22px rgba(185, 28, 28, 0.28);
+    }
+
+    @keyframes pulseEyes {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px #ef4444); }
+      50% { transform: scale(1.06); filter: drop-shadow(0 0 12px #ff1e1e); }
+    }
+
+    .imu-eyes {
+      transform-origin: center;
+      animation: pulseEyes 2.6s infinite ease-in-out;
+    }
+
+    @keyframes chibiBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .chibi-bob {
+      animation: chibiBob 3.2s infinite ease-in-out;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- RUNTIME ERROR BANNER (ONLY SHOWN ON UNEXPECTED RUNTIME ERRORS) -->
+  <div id="runtimeErrorBanner" class="hidden bg-red-950 border-b-2 border-red-500 text-red-100 px-4 py-3 text-xs sm:text-sm z-50">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <i class="fa-solid fa-triangle-exclamation text-amber-400 text-base"></i>
+        <span id="runtimeErrorText" class="font-semibold">An unexpected error occurred.</span>
+      </div>
+      <button type="button" onclick="document.getElementById('runtimeErrorBanner').classList.add('hidden')" class="px-2.5 py-1 rounded-lg bg-red-800 hover:bg-red-700 text-white font-bold text-xs">
+        Dismiss
+      </button>
+    </div>
+  </div>
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-amber-500/30 shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <button type="button" onclick="navigateHome()" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-11 h-11 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 p-1.5 shadow-lg border-2 border-red-700 flex items-center justify-center group-hover:scale-105 transition-transform">
+          <svg viewBox="0 0 64 64" class="w-full h-full" aria-hidden="true">
+            <path d="M16 36 C16 20, 48 20, 48 36 Z" fill="#facc15" stroke="#78350f" stroke-width="2.5" />
+            <path d="M16 32 Q32 35 48 32 L48 36 Q32 39 16 36 Z" fill="#dc2626" />
+            <ellipse cx="32" cy="37" rx="28" ry="7" fill="#fde047" stroke="#78350f" stroke-width="2.5" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-pirate text-3xl sm:text-4xl tracking-wider text-amber-400 drop-shadow">
+              ACTIVITY PIECE
+            </h1>
+            <span class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-red-600/20 text-red-400 border border-red-500/40">
+              Grand Line Edition
+            </span>
+          </div>
+          <p class="text-xs text-slate-300">Log Pose Lessons 1–9 • Interactive Activity Hub</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" onclick="openQrModal()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition active:scale-95">
+          <i class="fa-solid fa-qrcode text-base"></i>
+          <span>QR Code</span>
+        </button>
+
+        <button type="button" id="editModeBtn" onclick="toggleEditMode()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl border font-bold text-sm transition active:scale-95 bg-slate-800/90 border-slate-600 text-slate-200 hover:border-amber-400">
+          <i id="editModeIcon" class="fa-solid fa-lock text-amber-400"></i>
+          <span id="editModeLabel">Tester Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- SEPARATE CO-LEADS (LUFFY & NAMI) VS IMU NERONA STAGE -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+      <!-- Platonic Co-Leads Stage: Separate Portraits & Switchers for Luffy & Nami -->
+      <div class="lg:col-span-7 parchment-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <!-- Side-by-side Separate Lead Chibi Cards -->
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="setHeroSpeaker('luffy')" id="luffyPortraitCard" class="w-20 h-24 sm:w-24 sm:h-28 rounded-2xl bg-gradient-to-b from-sky-200 to-amber-100 border-2 border-red-600 shadow-md flex flex-col items-center justify-center p-1 chibi-bob transition hover:scale-105 focus:outline-none">
+              <div id="luffyLeadSvg" class="w-16 h-16 sm:w-20 sm:h-20"></div>
+              <span class="text-[10px] font-extrabold uppercase text-red-800">Luffy</span>
+            </button>
+
+            <button type="button" onclick="setHeroSpeaker('nami')" id="namiPortraitCard" class="w-20 h-24 sm:w-24 sm:h-28 rounded-2xl bg-gradient-to-b from-teal-100 to-orange-100 border-2 border-amber-700/40 shadow-md flex flex-col items-center justify-center p-1 chibi-bob transition hover:scale-105 focus:outline-none">
+              <div id="namiLeadSvg" class="w-16 h-16 sm:w-20 sm:h-20"></div>
+              <span class="text-[10px] font-extrabold uppercase text-teal-900">Nami</span>
+            </button>
+          </div>
+
+          <!-- Active Speaker Info & Separate Lead Switcher -->
+          <div class="flex-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="heroSpeakerName" class="font-pirate text-2xl sm:text-3xl text-red-700 tracking-wide">Monkey D. Luffy</span>
+              <span id="heroSpeakerRole" class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-amber-500/25 text-amber-950 border border-amber-700/30">Co-Lead • Captain &amp; Friend</span>
+            </div>
+            <p class="text-xs text-amber-900/85 font-semibold mt-1">
+              Log Pose Progress: <span id="logPoseStatus" class="text-emerald-800 font-extrabold">0/9 Islands Claimed</span>
+            </p>
+
+            <div class="mt-2.5 flex items-center gap-2 flex-wrap">
+              <button type="button" onclick="setHeroSpeaker('luffy')" id="btnLuffy" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-red-600 text-white shadow transition">
+                <i class="fa-solid fa-hat-cowboy mr-1"></i> Luffy Mode
+              </button>
+              <button type="button" onclick="setHeroSpeaker('nami')" id="btnNami" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-900/10 text-amber-950 hover:bg-amber-900/20 transition">
+                <i class="fa-solid fa-compass mr-1"></i> Nami Mode
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dialogue Bubble -->
+        <div class="mt-3.5 bg-white/85 border border-amber-700/30 rounded-xl p-3.5 shadow-inner">
+          <p id="heroDialogueText" class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed">
+            "Shishishi! Welcome to Activity Piece! Nami’s got the navigation covered and I’m ready to tackle Lessons 1 through 9!"
+          </p>
+        </div>
+
+        <!-- Co-Lead Encouragement & Push-Back Controls -->
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" onclick="triggerRandomLeadLine()" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold shadow-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-comment-dots"></i> Co-Lead Cheer
+            </button>
+            <button type="button" onclick="pushBackImuWithLeads()" class="px-3 py-1.5 rounded-lg bg-red-700 hover:bg-red-600 text-white font-bold shadow-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-shield-halved"></i> Push Back Imu's Hold!
+            </button>
+          </div>
+          <div class="font-bold text-amber-950">
+            <i class="fa-solid fa-folder-open text-amber-700 mr-1"></i>
+            Activities Logged: <span id="totalMediaCounter">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Antagonist Card: Imu Nerona -->
+      <div class="lg:col-span-5 imu-shadow-box rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-red-600/20 blur-2xl pointer-events-none"></div>
+
+        <div class="flex items-center gap-3">
+          <div id="imuChibiStage" class="w-24 h-28 rounded-2xl bg-gradient-to-b from-red-950/90 to-black border-2 border-red-700/80 flex items-center justify-center shrink-0 shadow-inner p-1 chibi-bob"></div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-pirate text-2xl sm:text-3xl text-red-500 tracking-wider">Imu Nerona</span>
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-red-950 text-red-300 border border-red-700/60">Empty Throne</span>
+            </div>
+            <p class="text-xs text-red-300/85 mt-0.5">Sovereign of the World • Holding Back Progress</p>
+            <span id="imuThreatBadge" class="inline-block mt-2 text-xs font-bold px-2.5 py-1 rounded-lg bg-red-900/60 text-red-200 border border-red-600/50">
+              Suppression Active
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-3 bg-black/75 border border-red-900/80 rounded-xl p-3.5">
+          <p id="imuDialogueText" class="text-sm text-red-200 italic leading-relaxed">
+            "...Stay back from these 9 islands. From the Empty Throne, I hold back your progress so nothing rises against my order."
+          </p>
+        </div>
+
+        <div class="mt-3 space-y-1.5">
+          <div class="flex justify-between text-[11px] font-semibold text-red-300">
+            <span>Imu's Progress Suppression</span>
+            <span id="imuSuppressionPct">100%</span>
+          </div>
+          <div class="w-full h-2.5 bg-red-950 rounded-full overflow-hidden border border-red-800/60">
+            <div id="imuSuppressionBar" class="h-full bg-gradient-to-r from-red-700 via-red-500 to-amber-500 transition-all duration-500" style="width: 100%;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPORTING CHIBI CAST STRIP -->
+    <section class="bg-slate-900/85 border border-amber-500/25 rounded-2xl p-3.5 shadow-xl">
+      <div class="flex items-center justify-between mb-2.5 px-1">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">
+          <i class="fa-solid fa-users mr-1"></i> Grand Line Supporting Cast (Tap Any Chibi for a Quote)
+        </span>
+        <span class="text-[11px] text-slate-300 hidden sm:inline">Crew &amp; Allies ready for Lessons 1–9</span>
+      </div>
+      <div id="crewStrip" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
+    </section>
+
+    <!-- VIEW 1: LESSONS 1–9 GRID -->
+    <section id="lessonsGridView" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="font-pirate text-3xl text-amber-400 tracking-wide">Lessons 1 – 9 (Grand Line Islands)</h2>
+          <p class="text-sm text-slate-300">Pick any lesson to open its <span class="text-amber-400 font-semibold">Pictures</span> and <span class="text-amber-400 font-semibold">Videos</span> workspace.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300">
+            <i class="fa-solid fa-photo-film text-amber-400 mr-1"></i> Add, Edit &amp; Play Activities
+          </span>
+        </div>
+      </div>
+
+      <div id="lessonsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- VIEW 2: LESSON WORKSPACE (PICTURES & VIDEOS TABS) -->
+    <section id="lessonDetailView" class="hidden space-y-5">
+      <div class="parchment-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-amber-800/20">
+          <button type="button" onclick="navigateHome()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-sm shadow transition">
+            <i class="fa-solid fa-arrow-left"></i> All Lessons (1–9)
+          </button>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="detailCrewBadge" class="px-3 py-1 rounded-full bg-amber-500/25 border border-amber-700/30 text-amber-950 font-bold text-xs">
+              Ally: Zoro
+            </span>
+            <button type="button" onclick="toggleLessonCleared()" id="conquerLessonBtn" class="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs shadow transition flex items-center gap-1.5">
+              <i class="fa-solid fa-flag"></i> Mark Lesson Cleared
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div id="detailGuardianChibi" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white/80 border-2 border-amber-700/40 shadow-md shrink-0 flex items-center justify-center p-1 chibi-bob"></div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="detailLessonNumber" class="px-2.5 py-0.5 rounded-lg bg-red-700 text-white font-pirate text-lg tracking-wider">LESSON 1</span>
+                <span id="detailIslandName" class="text-xs font-bold uppercase tracking-widest text-amber-900">Romance Dawn</span>
+              </div>
+              <h2 id="detailLessonTitle" class="font-pirate text-3xl sm:text-4xl text-slate-900 mt-1">Lesson Title</h2>
+              <p id="detailLessonDesc" class="text-sm text-amber-950/85 mt-1 max-w-2xl">Lesson description.</p>
+            </div>
+          </div>
+
+          <!-- Edit Mode Lesson Info Editor -->
+          <div id="editLessonInfoPanel" class="hidden bg-amber-900/10 border border-amber-800/30 rounded-xl p-3 space-y-2 w-full md:w-80">
+            <p class="text-xs font-bold text-amber-950 uppercase"><i class="fa-solid fa-pen-to-square mr-1"></i> Edit Lesson Info</p>
+            <input id="editLessonTitleInput" type="text" placeholder="Lesson Title" class="w-full px-2.5 py-1.5 text-sm rounded-lg bg-white border border-amber-700/40 text-slate-900 focus:outline-none focus:border-red-600" />
+            <input id="editLessonDescInput" type="text" placeholder="Short description" class="w-full px-2.5 py-1.5 text-sm rounded-lg bg-white border border-amber-700/40 text-slate-900 focus:outline-none focus:border-red-600" />
+            <button type="button" onclick="saveLessonMetadata()" class="w-full py-1.5 rounded-lg bg-red-700 hover:bg-red-600 text-white font-bold text-xs transition">
+              Save Lesson Info
+            </button>
+          </div>
+        </div>
+
+        <!-- Imu Nerona Obstruction Bar on Island -->
+        <div class="mt-4 bg-slate-950 text-red-200 border border-red-800 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3 text-xs sm:text-sm">
+            <div id="detailImuMiniChibi" class="w-11 h-11 rounded-xl bg-red-950/80 border border-red-700 shrink-0 flex items-center justify-center p-0.5"></div>
+            <div>
+              <span class="text-red-400 font-bold uppercase tracking-wider text-xs block"><i class="fa-solid fa-eye mr-1"></i> Imu Nerona Holding Back Progress:</span>
+              <span id="detailImuTaunt" class="italic">"I hold back your advance on this island!"</span>
+            </div>
+          </div>
+          <button type="button" onclick="pushBackImuWithLeads()" class="shrink-0 px-3.5 py-2 rounded-lg bg-red-700 hover:bg-red-600 text-white text-xs font-bold transition shadow">
+            Push Back with Luffy &amp; Nami
+          </button>
+        </div>
+      </div>
+
+      <!-- PICTURES & VIDEOS TABS + ADD BUTTON -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex p-1.5 rounded-2xl bg-slate-900 border border-amber-500/30 shadow-lg">
+          <button type="button" onclick="switchMediaTab('pictures')" id="tabPictures" class="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition bg-amber-500 text-slate-950 shadow">
+            <i class="fa-solid fa-camera-retro"></i>
+            <span>Pictures</span>
+            <span id="picCountBadge" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-slate-950/20 font-extrabold">0</span>
+          </button>
+          <button type="button" onclick="switchMediaTab('videos')" id="tabVideos" class="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition text-slate-300 hover:text-white">
+            <i class="fa-solid fa-film"></i>
+            <span>Videos</span>
+            <span id="vidCountBadge" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-white/10 font-extrabold">0</span>
+          </button>
+        </div>
+
+        <button type="button" onclick="openAddMediaModal()" id="addMediaCtaBtn" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-bold text-sm shadow-lg transition active:scale-95">
+          <i class="fa-solid fa-plus-circle"></i>
+          <span id="addMediaCtaText">Add Picture Activity</span>
+        </button>
+      </div>
+
+      <div id="picturesPanel" class="space-y-4">
+        <div id="picturesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+
+      <div id="videosPanel" class="hidden space-y-4">
+        <div id="videosGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-12 border-t border-amber-500/20 bg-slate-950/90 py-5 px-4 text-center text-xs text-slate-400">
+    <p class="font-pirate text-lg text-amber-400 tracking-wider">Activity Piece — Set Sail Through Lessons 1–9!</p>
+    <p class="mt-1">Pictures and videos are saved locally in your browser so testers can view and play them anytime.</p>
+  </footer>
+
+  <!-- MODAL 1: QR CODE MODAL -->
+  <div id="qrModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="parchment-card rounded-3xl max-w-md w-full p-6 relative shadow-2xl">
+      <button type="button" onclick="closeQrModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-amber-900/15 hover:bg-red-600 hover:text-white text-amber-950 flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="text-center space-y-1.5">
+        <span class="inline-block px-3 py-1 rounded-full bg-red-700 text-white text-xs font-bold uppercase tracking-wider">
+          Nami's Log Pose QR
+        </span>
+        <h3 class="font-pirate text-3xl text-slate-900">Scan to Open Activity Piece</h3>
+        <p class="text-xs text-amber-950/80">Share this scannable QR code or link with testers.</p>
+      </div>
+
+      <div class="my-5 flex flex-col items-center justify-center">
+        <div id="qrcodeContainer" class="p-4 bg-white rounded-2xl border-4 border-amber-600 shadow-xl flex items-center justify-center min-w-[232px] min-h-[232px]"></div>
+      </div>
+
+      <div class="space-y-2">
+        <label for="qrUrlInput" class="block text-xs font-bold text-amber-950 uppercase">Shareable URL</label>
+        <div class="flex gap-2">
+          <input id="qrUrlInput" type="text" oninput="regenerateQrCode()" class="flex-1 px-3 py-2 text-xs rounded-xl bg-white border border-amber-700/40 text-slate-900 focus:outline-none focus:border-red-600" />
+          <button type="button" onclick="copyShareUrl()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-xs transition shrink-0">
+            <i class="fa-solid fa-copy mr-1"></i> Copy
+          </button>
+        </div>
+        <p id="copyFeedback" class="text-xs text-emerald-700 font-bold hidden text-center">Link copied!</p>
+      </div>
+
+      <div class="mt-5 flex gap-2">
+        <button type="button" onclick="downloadQrImage()" class="flex-1 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm shadow transition">
+          <i class="fa-solid fa-download mr-1.5"></i> Download PNG
+        </button>
+        <button type="button" onclick="closeQrModal()" class="px-5 py-2.5 rounded-xl bg-amber-900/15 hover:bg-amber-900/25 text-amber-950 font-bold text-sm transition">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ADD / EDIT PICTURE OR VIDEO ACTIVITY -->
+  <div id="addMediaModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="parchment-card rounded-3xl max-w-lg w-full p-6 relative shadow-2xl max-h-[92vh] overflow-y-auto">
+      <button type="button" onclick="closeAddMediaModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-amber-900/15 hover:bg-red-600 hover:text-white text-amber-950 flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="flex items-center gap-2 mb-1">
+        <span id="modalMediaBadge" class="px-2.5 py-0.5 rounded-md bg-red-700 text-white text-xs font-bold uppercase">Picture</span>
+        <span id="modalLessonBadge" class="text-xs font-bold text-amber-900">Lesson 1</span>
+      </div>
+      <h3 id="addMediaModalTitle" class="font-pirate text-3xl text-slate-900">Add Activity Picture</h3>
+      <p class="text-xs text-amber-950/80 mb-4">Upload a file from your device or enter a direct image/video/YouTube URL.</p>
+
+      <form id="addMediaForm" onsubmit="handleMediaSubmit(event)" class="space-y-4">
+        <input id="editingMediaIdInput" type="hidden" value="" />
+
+        <div>
+          <label for="mediaTitleInput" class="block text-xs font-bold text-amber-950 uppercase mb-1">Activity Title *</label>
+          <input id="mediaTitleInput" type="text" required placeholder="e.g., Activity 1: Grand Line Map Exercise" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-amber-700/40 text-slate-900 text-sm focus:outline-none focus:border-red-600" />
+        </div>
+
+        <div>
+          <span class="block text-xs font-bold text-amber-950 uppercase mb-1">Source Type</span>
+          <div class="grid grid-cols-2 gap-2 bg-amber-900/10 p-1 rounded-xl">
+            <button type="button" id="srcFileBtn" onclick="setMediaSourceMode('file')" class="py-2 rounded-lg text-xs font-bold bg-amber-600 text-white shadow transition">
+              <i class="fa-solid fa-upload mr-1"></i> Device File
+            </button>
+            <button type="button" id="srcUrlBtn" onclick="setMediaSourceMode('url')" class="py-2 rounded-lg text-xs font-bold text-amber-950 hover:bg-amber-900/10 transition">
+              <i class="fa-solid fa-link mr-1"></i> Direct / YouTube URL
+            </button>
+          </div>
+        </div>
+
+        <div id="fileInputSection" class="space-y-2">
+          <label class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-amber-700/60 rounded-2xl bg-white/70 hover:bg-white cursor-pointer transition p-4 text-center">
+            <i class="fa-solid fa-cloud-arrow-up text-2xl text-amber-600 mb-1"></i>
+            <span id="fileDropText" class="text-xs font-bold text-slate-800">Click to select a file from your device</span>
+            <span id="fileSelectedName" class="text-xs text-emerald-700 font-semibold mt-1 truncate max-w-full"></span>
+            <input id="mediaFileInput" type="file" accept="image/*" class="hidden" onchange="handleFileSelection(event)" />
+          </label>
+        </div>
+
+        <div id="urlInputSection" class="hidden space-y-1">
+          <label for="mediaUrlInput" class="block text-xs font-bold text-amber-950 uppercase">Media URL</label>
+          <input id="mediaUrlInput" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-amber-700/40 text-slate-900 text-sm focus:outline-none focus:border-red-600" />
+          <p class="text-[11px] text-amber-900/75">Supports image links, MP4/WebM video links, or YouTube URLs.</p>
+        </div>
+
+        <div>
+          <label for="mediaDescInput" class="block text-xs font-bold text-amber-950 uppercase mb-1">Instructions / Notes</label>
+          <textarea id="mediaDescInput" rows="2" placeholder="Optional instructions for testers..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-amber-700/40 text-slate-900 text-sm focus:outline-none focus:border-red-600"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeAddMediaModal()" class="px-4 py-2.5 rounded-xl bg-amber-900/15 hover:bg-amber-900/25 text-amber-950 font-bold text-sm transition">
+            Cancel
+          </button>
+          <button type="submit" id="submitMediaBtn" class="px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-600 text-white font-bold text-sm shadow-lg transition flex items-center gap-2">
+            <i class="fa-solid fa-check"></i> Save Activity
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: LIGHTBOX / VIDEO PLAYER -->
+  <div id="viewerModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-slate-950 border-2 border-amber-500/60 rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+      <div class="px-5 py-3.5 bg-slate-900 border-b border-amber-500/30 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="viewerTypeBadge" class="px-2.5 py-0.5 rounded-md bg-amber-500 text-slate-950 font-bold text-xs uppercase shrink-0">Picture</span>
+          <h3 id="viewerTitle" class="font-pirate text-2xl text-amber-300 truncate">Activity Title</h3>
+        </div>
+        <button type="button" onclick="closeViewerModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-red-600 text-white flex items-center justify-center transition shrink-0">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div id="viewerMediaStage" class="flex-1 bg-black flex items-center justify-center overflow-auto p-2 sm:p-4 min-h-[260px]"></div>
+
+      <div class="p-4 bg-slate-900/95 border-t border-amber-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p id="viewerDesc" class="text-sm text-slate-200">Activity notes.</p>
+        <span class="text-xs text-amber-400 font-semibold shrink-0"><i class="fa-solid fa-compass mr-1"></i> Luffy &amp; Nami cheering you on!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 border-2 border-amber-400 text-amber-50 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
+    <span id="toastIcon" class="text-xl">🏴‍☠️</span>
+    <p id="toastMessage" class="text-xs sm:text-sm font-semibold"></p>
+  </div>
+
+  <script>
+    // -------------------------------------------------------
+    // RUNTIME ERROR BOUNDARY
+    // -------------------------------------------------------
+    function showRuntimeError(msg) {
+      const banner = document.getElementById('runtimeErrorBanner');
+      const text = document.getElementById('runtimeErrorText');
+      if (banner && text) {
+        text.textContent = msg || 'Unexpected runtime error.';
+        banner.classList.remove('hidden');
+      }
+    }
+
+    window.addEventListener('error', function (event) {
+      if (event && event.message) {
+        showRuntimeError('Error: ' + event.message);
+      }
+    });
+
+    window.addEventListener('unhandledrejection', function (event) {
+      const reason = event && event.reason ? (event.reason.message || String(event.reason)) : 'Promise rejection';
+      showRuntimeError('Async Error: ' + reason);
+    });
+
+    // -------------------------------------------------------
+    // CHIBI PORTRAITS (SEPARATE LUFFY, NAMI, IMU & CAST)
+    // -------------------------------------------------------
+    let svgCounter = 0;
+
+    function getChibiSvg(characterId) {
+      svgCounter += 1;
+      const u = svgCounter;
+
+      const portraits = {
+        luffy: `
+          <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="Chibi Luffy">
+            <defs>
+              <radialGradient id="luffyBg_${u}" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#fde047" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="60" cy="62" r="52" fill="url(#luffyBg_${u})"/>
+            <ellipse cx="60" cy="39" rx="44" ry="12" fill="#eab308" stroke="#713f12" stroke-width="2.4"/>
+            <path d="M36 86 Q60 79 84 86 L89 115 L31 115 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.4"/>
+            <path d="M51 82 L69 82 L66 115 L54 115 Z" fill="#fed7aa"/>
+            <path d="M56 92 L64 100 M64 92 L56 100" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="60" cy="108" r="2.6" fill="#facc15" stroke="#854d0e" stroke-width="1.2"/>
+            <circle cx="60" cy="59" r="24" fill="#fed7aa" stroke="#7c2d12" stroke-width="2.4"/>
+            <path d="M36 55 Q34 40 46 37 Q53 31 60 36 Q67 31 74 37 Q86 40 84 55 Q80 46 72 48 Q66 43 60 48 Q54 43 48 48 Q40 46 36 55 Z" fill="#18181b"/>
+            <path d="M38 36 C38 17, 82 17, 82 36 Z" fill="#facc15" stroke="#713f12" stroke-width="2.4"/>
+            <path d="M39 32 Q60 36 81 32 L82 36 Q60 40 38 36 Z" fill="#dc2626"/>
+            <circle cx="50" cy="58" r="4.8" fill="#18181b"/>
+            <circle cx="48.5" cy="56.5" r="1.7" fill="#ffffff"/>
+            <circle cx="70" cy="58" r="4.8" fill="#18181b"/>
+            <circle cx="68.5" cy="56.5" r="1.7" fill="#ffffff"/>
+            <path d="M67 65 Q71 67 75 65" stroke="#991b1b" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <ellipse cx="43" cy="64" rx="3.8" ry="2" fill="#fb7185" opacity="0.6"/>
+            <ellipse cx="77" cy="64" rx="3.8" ry="2" fill="#fb7185" opacity="0.6"/>
+            <path d="M49 69 Q60 80 71 69 Z" fill="#ffffff" stroke="#7c2d12" stroke-width="1.9"/>
+          </svg>
+        `,
+        nami: `
+          <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="Chibi Nami">
+            <defs>
+              <radialGradient id="namiBg_${u}" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#fb923c" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="60" cy="62" r="52" fill="url(#namiBg_${u})"/>
+            <path d="M30 52 Q24 88 36 106 L84 106 Q96 88 90 52 Z" fill="#f97316" stroke="#9a3412" stroke-width="2"/>
+            <line x1="97" y1="20" x2="92" y2="114" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="97" cy="20" r="5" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.8"/>
+            <path d="M40 85 Q60 79 80 85 L84 114 L36 114 Z" fill="#0d9488" stroke="#115e59" stroke-width="2"/>
+            <path d="M41 92 L79 92" stroke="#ffffff" stroke-width="2.5"/>
+            <circle cx="34" cy="96" r="5" fill="#fed7aa" stroke="#ea580c" stroke-width="1.8"/>
+            <circle cx="60" cy="57" r="24" fill="#ffedd5" stroke="#9a3412" stroke-width="2.2"/>
+            <path d="M35 55 Q37 30 60 30 Q83 30 85 55 Q75 40 66 48 Q58 38 50 48 Q42 40 35 55 Z" fill="#f97316" stroke="#9a3412" stroke-width="2"/>
+            <circle cx="50" cy="57" r="4.6" fill="#0f766e"/>
+            <circle cx="48.6" cy="55.5" r="1.6" fill="#ffffff"/>
+            <circle cx="70" cy="57" r="4.6" fill="#0f766e"/>
+            <circle cx="68.6" cy="55.5" r="1.6" fill="#ffffff"/>
+            <ellipse cx="43" cy="63" rx="3.8" ry="2" fill="#fb7185" opacity="0.65"/>
+            <ellipse cx="77" cy="63" rx="3.8" ry="2" fill="#fb7185" opacity="0.65"/>
+            <path d="M53 67 Q60 73 67 67" stroke="#9a3412" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          </svg>
+        `,
+        imu: `
+          <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="Chibi Imu Nerona">
+            <defs>
+              <radialGradient id="imuBg_${u}" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#dc2626" stop-opacity="0.72"/>
+                <stop offset="70%" stop-color="#450a0a" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="60" cy="60" r="54" fill="url(#imuBg_${u})"/>
+            <path d="M42 36 L40 8 L50 24 L60 4 L70 24 L80 8 L78 36 Z" fill="#09090b" stroke="#dc2626" stroke-width="2"/>
+            <path d="M24 116 Q28 74 42 66 L78 66 Q92 74 96 116 Z" fill="#050505" stroke="#991b1b" stroke-width="2"/>
+            <ellipse cx="60" cy="54" rx="25" ry="23" fill="#09090b" stroke="#dc2626" stroke-width="2.2"/>
+            <g class="imu-eyes">
+              <circle cx="49" cy="53" r="7" fill="#dc2626"/>
+              <circle cx="49" cy="53" r="4.3" fill="#000000"/>
+              <circle cx="49" cy="53" r="2.2" fill="#facc15"/>
+              <circle cx="71" cy="53" r="7" fill="#dc2626"/>
+              <circle cx="71" cy="53" r="4.3" fill="#000000"/>
+              <circle cx="71" cy="53" r="2.2" fill="#facc15"/>
+            </g>
+            <path d="M50 66 Q60 71 70 65" stroke="#ef4444" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+        `,
+        zoro: `
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <path d="M36 84 Q60 78 84 84 L88 116 L32 116 Z" fill="#15803d" stroke="#052e16" stroke-width="2.4"/>
+            <circle cx="60" cy="58" r="24" fill="#fed7aa" stroke="#7c2d12" stroke-width="2.2"/>
+            <path d="M34 56 Q30 34 45 29 Q54 22 60 28 Q68 22 76 30 Q90 36 86 56 Q78 43 68 46 Q60 39 52 46 Q42 43 34 56 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+            <line x1="48" y1="48" x2="51" y2="64" stroke="#991b1b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="45" y1="56" x2="53" y2="56" stroke="#18181b" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="70" cy="56" r="4.4" fill="#18181b"/>
+            <circle cx="69" cy="54.5" r="1.5" fill="#ffffff"/>
+            <path d="M52 69 Q62 73 70 67" stroke="#7c2d12" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          </svg>
+        `,
+        sanji: `
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <path d="M36 84 Q60 78 84 84 L88 116 L32 116 Z" fill="#18181b" stroke="#09090b" stroke-width="2.4"/>
+            <polygon points="53,82 67,82 60,96" fill="#ffffff"/>
+            <circle cx="60" cy="58" r="24" fill="#ffedd5" stroke="#9a3412" stroke-width="2.2"/>
+            <path d="M35 56 Q35 28 62 28 Q85 29 85 55 Q72 43 62 47 Q52 54 45 65 Q39 60 35 56 Z" fill="#facc15" stroke="#a16207" stroke-width="2"/>
+            <path d="M64 49 Q70 46 74 50" stroke="#a16207" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <circle cx="70" cy="57" r="4.3" fill="#18181b"/>
+            <circle cx="68.8" cy="55.5" r="1.4" fill="#ffffff"/>
+            <path d="M52 69 Q60 75 68 69" stroke="#9a3412" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          </svg>
+        `,
+        usopp: `
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <path d="M38 85 L82 85 L86 116 L34 116 Z" fill="#92400e" stroke="#451a03" stroke-width="2.2"/>
+            <circle cx="60" cy="58" r="24" fill="#fed7aa" stroke="#7c2d12" stroke-width="2.2"/>
+            <rect x="38" y="38" width="44" height="9" rx="4.5" fill="#1e293b"/>
+            <circle cx="49" cy="42.5" r="6" fill="#38bdf8" stroke="#cbd5e1" stroke-width="2"/>
+            <circle cx="71" cy="42.5" r="6" fill="#38bdf8" stroke="#cbd5e1" stroke-width="2"/>
+            <circle cx="49" cy="56" r="4.2" fill="#18181b"/>
+            <circle cx="71" cy="56" r="4.2" fill="#18181b"/>
+            <path d="M60 58 L77 63 Q80 65 77 67 L60 64 Z" fill="#fed7aa" stroke="#7c2d12" stroke-width="2"/>
+            <path d="M49 70 Q60 77 71 70" stroke="#7c2d12" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          </svg>
+        `,
+        chopper: `
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <path d="M42 86 Q60 80 78 86 L82 116 L38 116 Z" fill="#d97706" stroke="#78350f" stroke-width="2.2"/>
+            <path d="M36 42 L22 28 M84 42 L98 28" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse cx="60" cy="64" rx="25" ry="22" fill="#d97706" stroke="#78350f" stroke-width="2.2"/>
+            <ellipse cx="60" cy="45" rx="33" ry="8.5" fill="#f472b6" stroke="#9d174d" stroke-width="2.2"/>
+            <rect x="42" y="18" width="36" height="27" rx="10" fill="#f472b6" stroke="#9d174d" stroke-width="2.2"/>
+            <rect x="57" y="24" width="6" height="15" rx="1.5" fill="#ffffff"/>
+            <rect x="52.5" y="28.5" width="15" height="6" rx="1.5" fill="#ffffff"/>
+            <circle cx="48" cy="62" r="5.2" fill="#18181b"/>
+            <circle cx="46.5" cy="60.5" r="1.8" fill="#ffffff"/>
+            <circle cx="72" cy="62" r="5.2" fill="#18181b"/>
+            <circle cx="70.5" cy="60.5" r="1.8" fill="#ffffff"/>
+            <ellipse cx="60" cy="67" rx="4.2" ry="3" fill="#2563eb"/>
+            <path d="M53 73 Q60 78 67 73" stroke="#451a03" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+        `,
+        robin: `
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <path d="M30 48 Q26 90 36 112 L84 112 Q94 90 90 48 Z" fill="#1e1b4b" stroke="#09090b" stroke-width="2"/>
+            <path d="M40 85 Q60 79 80 85 L84 116 L36 116 Z" fill="#7e22ce" stroke="#3b0764" stroke-width="2.2"/>
+            <circle cx="60" cy="57" r="24" fill="#ffedd5" stroke="#7c2d12" stroke-width="2"/>
+            <path d="M36 52 Q44 30 60 30 Q76 30 84 52 Q70 38 60 44 Q50 38 36 52 Z" fill="#1e1b4b"/>
+            <rect x="40" y="34" width="17" height="9" rx="4" fill="#f97316" stroke="#7c2d12" stroke-width="1.5"/>
+            <rect x="63" y="34" width="17" height="9" rx="4" fill="#f97316" stroke="#7c2d12" stroke-width="1.5"/>
+            <circle cx="49" cy="57" r="4.4" fill="#0284c7"/>
+            <circle cx="71" cy="57" r="4.4" fill="#0284c7"/>
+            <path d="M53 68 Q60 73 67 68" stroke="#7c2d12" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+        `,
+        franky: `
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <path d="M26 84 Q60 76 94 84 L98 116 L22 116 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.4"/>
+            <circle cx="60" cy="58" r="24" fill="#fed7aa" stroke="#7c2d12" stroke-width="2.2"/>
+            <path d="M36 46 Q34 18 60 16 Q86 18 84 46 Q60 38 36 46 Z" fill="#06b6d4" stroke="#0e7490" stroke-width="2.4"/>
+            <polygon points="38,50 58,52 55,61 40,59" fill="#09090b"/>
+            <polygon points="82,50 62,52 65,61 80,59" fill="#09090b"/>
+            <path d="M48 68 Q60 77 72 68 Z" fill="#ffffff" stroke="#7c2d12" stroke-width="2"/>
+          </svg>
+        `,
+        brook: `
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <path d="M38 86 L82 86 L86 116 L34 116 Z" fill="#18181b" stroke="#000000" stroke-width="2"/>
+            <circle cx="60" cy="48" r="33" fill="#18181b" stroke="#09090b" stroke-width="2"/>
+            <polygon points="44,24 50,10 60,20 70,10 76,24" fill="#facc15" stroke="#854d0e" stroke-width="2"/>
+            <circle cx="60" cy="60" r="20" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+            <polygon points="43,53 58,55 55,63 45,61" fill="#f97316"/>
+            <polygon points="77,53 62,55 65,63 75,61" fill="#f97316"/>
+            <path d="M49 69 L71 69 L68 76 L52 76 Z" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+          </svg>
+        `,
+        jinbe: `
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <path d="M28 84 Q60 76 92 84 L96 116 L24 116 Z" fill="#ea580c" stroke="#7c2d12" stroke-width="2.4"/>
+            <circle cx="60" cy="58" r="25" fill="#0284c7" stroke="#0c4a6e" stroke-width="2.4"/>
+            <path d="M50 33 Q60 15 70 33 Z" fill="#18181b"/>
+            <circle cx="49" cy="55" r="4.4" fill="#ffffff"/>
+            <circle cx="49" cy="55" r="2.2" fill="#09090b"/>
+            <circle cx="71" cy="55" r="4.4" fill="#ffffff"/>
+            <circle cx="71" cy="55" r="2.2" fill="#09090b"/>
+            <path d="M47 69 Q60 65 73 69" stroke="#0c4a6e" stroke-width="2.4" fill="none"/>
+          </svg>
+        `,
+        law: `
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <path d="M36 85 Q60 79 84 85 L88 116 L32 116 Z" fill="#facc15" stroke="#18181b" stroke-width="2.4"/>
+            <circle cx="60" cy="58" r="24" fill="#ffedd5" stroke="#7c2d12" stroke-width="2.2"/>
+            <path d="M32 50 Q32 22 60 22 Q88 22 88 50 Z" fill="#f8fafc" stroke="#334155" stroke-width="2.2"/>
+            <circle cx="49" cy="56" r="4.2" fill="#ca8a04"/>
+            <circle cx="71" cy="56" r="4.2" fill="#ca8a04"/>
+            <path d="M51 68 Q60 71 69 68" stroke="#7c2d12" stroke-width="2" fill="none"/>
+          </svg>
+        `,
+        vivi: `
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <path d="M38 86 Q60 80 82 86 L86 116 L34 116 Z" fill="#f8fafc" stroke="#0284c7" stroke-width="2.2"/>
+            <circle cx="60" cy="58" r="24" fill="#ffedd5" stroke="#7c2d12" stroke-width="2.2"/>
+            <path d="M34 54 Q36 28 60 28 Q84 28 86 54 Q74 40 60 44 Q46 40 34 54 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+            <circle cx="49" cy="57" r="4.4" fill="#0369a1"/>
+            <circle cx="71" cy="57" r="4.4" fill="#0369a1"/>
+            <path d="M53 68 Q60 73 67 68" stroke="#9a3412" stroke-width="2" fill="none"/>
+          </svg>
+        `,
+        yamato: `
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <path d="M36 86 Q60 78 84 86 L88 116 L32 116 Z" fill="#f8fafc" stroke="#7e22ce" stroke-width="2.2"/>
+            <path d="M40 34 L34 18 L48 28 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
+            <path d="M80 34 L86 18 L72 28 Z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.5"/>
+            <circle cx="60" cy="58" r="24" fill="#ffedd5" stroke="#7c2d12" stroke-width="2.2"/>
+            <path d="M34 54 Q36 28 60 28 Q84 28 86 54 Q74 40 60 45 Q46 40 34 54 Z" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+            <circle cx="49" cy="57" r="4.4" fill="#ea580c"/>
+            <circle cx="71" cy="57" r="4.4" fill="#ea580c"/>
+            <path d="M52 68 Q60 75 68 68" stroke="#7c2d12" stroke-width="2.2" fill="none"/>
+          </svg>
+        `,
+        hancock: `
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <path d="M38 86 Q60 80 82 86 L86 116 L34 116 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.2"/>
+            <circle cx="60" cy="58" r="24" fill="#ffedd5" stroke="#7c2d12" stroke-width="2.2"/>
+            <path d="M34 54 Q36 26 60 26 Q84 26 86 54 Q74 38 60 43 Q46 38 34 54 Z" fill="#18181b"/>
+            <circle cx="49" cy="57" r="4.4" fill="#7e22ce"/>
+            <circle cx="71" cy="57" r="4.4" fill="#7e22ce"/>
+            <path d="M54 68 Q60 72 66 68" stroke="#be123c" stroke-width="2" fill="none"/>
+          </svg>
+        `,
+        shanks: `
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <path d="M36 86 Q60 78 84 86 L88 116 L32 116 Z" fill="#1e293b" stroke="#09090b" stroke-width="2.2"/>
+            <circle cx="60" cy="58" r="24" fill="#fed7aa" stroke="#7c2d12" stroke-width="2.2"/>
+            <path d="M34 54 Q36 28 60 28 Q84 28 86 54 Q74 40 60 44 Q46 40 34 54 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+            <line x1="47" y1="49" x2="51" y2="65" stroke="#991b1b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="45" y1="57" x2="53" y2="57" stroke="#991b1b" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="71" cy="57" r="4.4" fill="#18181b"/>
+            <path d="M51 68 Q60 75 69 68" stroke="#7c2d12" stroke-width="2.2" fill="none"/>
+          </svg>
+        `
+      };
+
+      return portraits[characterId] || portraits.luffy;
+    }
+
+    // -------------------------------------------------------
+    // CAST & LESSONS 1–9 DATA
+    // -------------------------------------------------------
+    const SUPPORTING_CAST = [
+      { id: 'zoro', name: 'Zoro', role: 'Swordsman', badge: 'bg-emerald-700', quote: '"Cut through Imu’s shadow and stay on course from Lesson 1 to 9!"' },
+      { id: 'sanji', name: 'Sanji', role: 'Cook', badge: 'bg-amber-600', quote: '"Every lesson is served hot! Enjoy the pictures and videos!"' },
+      { id: 'usopp', name: 'Usopp', role: 'Sniper', badge: 'bg-yellow-600', quote: '"I spotted every activity target on all 9 islands with my sniper eyes!"' },
+      { id: 'chopper', name: 'Chopper', role: 'Doctor', badge: 'bg-pink-600', quote: '"Don’t get stressed by Imu—we’ll heal your progress right up!"' },
+      { id: 'robin', name: 'Robin', role: 'Archaeologist', badge: 'bg-purple-700', quote: '"Knowledge outlasts every throne. Let’s read the clues in each lesson."' },
+      { id: 'franky', name: 'Franky', role: 'Shipwright', badge: 'bg-cyan-700', quote: '"SUPER! This activity hub is built solid for every tester!"' },
+      { id: 'brook', name: 'Brook', role: 'Musician', badge: 'bg-slate-700', quote: '"Yohohoho! Play those activity videos with rhythm! Skull joke!"' },
+      { id: 'jinbe', name: 'Jinbe', role: 'Helmsman', badge: 'bg-blue-700', quote: '"Steady steering through the Grand Line will push Imu back."' },
+      { id: 'law', name: 'Law', role: 'Ally', badge: 'bg-indigo-700', quote: '"ROOM! Let’s break down each lesson step by step."' },
+      { id: 'vivi', name: 'Vivi', role: 'Alabasta Ally', badge: 'bg-sky-700', quote: '"Let’s protect every lesson and finish the journey together!"' },
+      { id: 'yamato', name: 'Yamato', role: 'Wano Ally', badge: 'bg-violet-700', quote: '"A new dawn is coming across all 9 islands! Keep going!"' },
+      { id: 'hancock', name: 'Boa Hancock', role: 'Kuja Ally', badge: 'bg-rose-700', quote: '"Luffy and his crew are remarkable—do not let Imu hold you back!"' },
+      { id: 'shanks', name: 'Shanks', role: 'Red Hair Captain', badge: 'bg-red-800', quote: '"Bring great results back after conquering Lesson 9!"' }
+    ];
+
+    const DEFAULT_LESSONS = [
+      { id: 1, island: 'Romance Dawn', title: 'Lesson 1: Setting Sail', desc: 'Begin the voyage with Luffy & Nami. Explore starter pictures and orientation videos.', guardian: 'Luffy', guardianId: 'luffy', imuTaunt: '"A mere start? I hold back your progress before you even build momentum!"' },
+      { id: 2, island: 'Orange Town', title: 'Lesson 2: Charting the Course', desc: 'Follow Nami’s Log Pose with visual guides and walkthrough clips.', guardian: 'Nami', guardianId: 'nami', imuTaunt: '"Charts cannot pierce the darkness of the Empty Throne."' },
+      { id: 3, island: 'Baratie', title: 'Lesson 3: Crew Resolve', desc: 'Build confidence with clear activity images and demonstration videos.', guardian: 'Sanji', guardianId: 'sanji', imuTaunt: '"Your effort will stall under my pressure!"' },
+      { id: 4, island: 'Drum Island', title: 'Lesson 4: Winter Peak', desc: 'Climb step-by-step through visual lessons and recorded clips.', guardian: 'Chopper', guardianId: 'chopper', imuTaunt: '"Cold winds and doubt will slow your climb!"' },
+      { id: 5, island: 'Alabasta', title: 'Lesson 5: Ancient Clues', desc: 'Examine activity photos and video notes across the desert kingdom.', guardian: 'Vivi', guardianId: 'vivi', imuTaunt: '"Do not uncover what I wish to keep suppressed!"' },
+      { id: 6, island: 'Skypiea', title: 'Lesson 6: Skyward Bells', desc: 'Reach higher concepts with picture activities and video lessons.', guardian: 'Franky', guardianId: 'franky', imuTaunt: '"Even high above the clouds, my shadow lingers."' },
+      { id: 7, island: 'Water 7', title: 'Lesson 7: Steady Shipyard', desc: 'Refine your skills with structured picture and video activities.', guardian: 'Robin', guardianId: 'robin', imuTaunt: '"A single misstep and I will pull you back!"' },
+      { id: 8, island: 'Sabaody', title: 'Lesson 8: Grand Line Crossroads', desc: 'Prepare for the finale with visual checkpoints and video guides.', guardian: 'Law', guardianId: 'law', imuTaunt: '"Few make it this far without yielding to my hold!"' },
+      { id: 9, island: 'Laugh Tale', title: 'Lesson 9: Final Island', desc: 'Complete the 9-lesson voyage with Luffy & Nami and review your activities.', guardian: 'Shanks', guardianId: 'shanks', imuTaunt: '"No! I refuse to let you reach the final lesson unchallenged!"' }
+    ];
+
+    const LUFFY_QUOTES = [
+      '"Shishishi! Nami’s got the map and I’m fired up—let’s check out the pictures and videos in Lessons 1 to 9!"',
+      '"Imu Nerona can’t hold us back! Let’s push through every lesson together!"',
+      '"Tap any video to play it! Learning is way more fun when we’re on an adventure!"'
+    ];
+
+    const NAMI_QUOTES = [
+      '"I’ve got our Log Pose set for Lessons 1 through 9! Switch to Captain Edit Mode whenever you want to add or edit activities."',
+      '"Use the QR Code button at the top so testers can open Activity Piece right away!"',
+      '"Stay focused and push back Imu’s hold—we’re clearing every single island!"'
+    ];
+
+    const IMU_QUOTES = [
+      '"...From the Empty Throne, I hold back your progress across all 9 islands."',
+      '"Why do you keep advancing? Your records belong to the void!"',
+      '"Luffy’s recklessness and Nami’s charts will not save you from my shadow!"'
+    ];
+
+    // -------------------------------------------------------
+    // STATE & STORAGE (INDEXEDDB + MEMORY FALLBACK)
+    // -------------------------------------------------------
+    const state = {
+      lessons: JSON.parse(JSON.stringify(DEFAULT_LESSONS)),
+      clearedLessons: [],
+      media: [],
+      currentLessonId: null,
+      activeTab: 'pictures',
+      editMode: false,
+      activeLead: 'luffy',
+      sourceMode: 'file',
+      pendingDataUrl: '',
+      pushBackBoost: 0,
+      seeded: false
+    };
+
+    let memoryMedia = [];
+    let idbInstance = null;
+
+    function safeGetStorage(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function safeSetStorage(key, val) {
+      try {
+        window.localStorage.setItem(key, val);
+      } catch (e) {
+        // Ignore sandboxed storage restrictions
+      }
+    }
+
+    function loadSavedMeta() {
+      const savedLessons = safeGetStorage('activityPiece_v3_lessons');
+      if (savedLessons) {
+        const parsed = JSON.parse(savedLessons);
+        if (Array.isArray(parsed) && parsed.length === 9) {
+          state.lessons = parsed;
+        }
+      }
+      const savedCleared = safeGetStorage('activityPiece_v3_cleared');
+      if (savedCleared) {
+        const parsedCleared = JSON.parse(savedCleared);
+        if (Array.isArray(parsedCleared)) {
+          state.clearedLessons = parsedCleared;
+        }
+      }
+      const savedBoost = safeGetStorage('activityPiece_v3_boost');
+      if (savedBoost) {
+        state.pushBackBoost = Number(savedBoost) || 0;
+      }
+      state.seeded = safeGetStorage('activityPiece_v3_seeded') === 'true';
+    }
+
+    function saveMeta() {
+      safeSetStorage('activityPiece_v3_lessons', JSON.stringify(state.lessons));
+      safeSetStorage('activityPiece_v3_cleared', JSON.stringify(state.clearedLessons));
+      safeSetStorage('activityPiece_v3_boost', String(state.pushBackBoost));
+    }
+
+    function openMediaDb() {
+      return new Promise((resolve) => {
+        try {
+          if (!window.indexedDB) {
+            resolve(null);
+            return;
+          }
+          const req = window.indexedDB.open('ActivityPieceVault_v3', 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains('activities')) {
+              db.createObjectStore('activities', { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = (e) => {
+            idbInstance = e.target.result;
+            resolve(idbInstance);
+          };
+          req.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    }
+
+    function putMediaRecord(record) {
+      return new Promise((resolve) => {
+        memoryMedia = memoryMedia.filter((m) => m.id !== record.id);
+        memoryMedia.push(record);
+        if (!idbInstance) {
+          resolve(record);
+          return;
+        }
+        try {
+          const tx = idbInstance.transaction(['activities'], 'readwrite');
+          const store = tx.objectStore('activities');
+          const req = store.put(record);
+          req.onsuccess = () => resolve(record);
+          req.onerror = () => resolve(record);
+        } catch (e) {
+          resolve(record);
+        }
+      });
+    }
+
+    function getAllMediaRecords() {
+      return new Promise((resolve) => {
+        if (!idbInstance) {
+          resolve([...memoryMedia]);
+          return;
+        }
+        try {
+          const tx = idbInstance.transaction(['activities'], 'readonly');
+          const store = tx.objectStore('activities');
+          const req = store.getAll();
+          req.onsuccess = () => {
+            const items = req.result || [];
+            if (items.length === 0 && memoryMedia.length > 0) {
+              resolve([...memoryMedia]);
+            } else {
+              resolve(items);
+            }
+          };
+          req.onerror = () => resolve([...memoryMedia]);
+        } catch (e) {
+          resolve([...memoryMedia]);
+        }
+      });
+    }
+
+    function removeMediaRecord(id) {
+      return new Promise((resolve) => {
+        memoryMedia = memoryMedia.filter((m) => m.id !== id);
+        if (!idbInstance) {
+          resolve();
+          return;
+        }
+        try {
+          const tx = idbInstance.transaction(['activities'], 'readwrite');
+          const store = tx.objectStore('activities');
+          const req = store.delete(id);
+          req.onsuccess = () => resolve();
+          req.onerror = () => resolve();
+        } catch (e) {
+          resolve();
+        }
+      });
+    }
+
+    async function seedStarterMedia() {
+      const current = await getAllMediaRecords();
+      if (current.length === 0 && !state.seeded) {
+        const luffyCardSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+          <rect width="800" height="450" fill="#0f172a"/>
+          <circle cx="400" cy="185" r="145" fill="#f59e0b" opacity="0.22"/>
+          <g transform="translate(304, 48) scale(1.6)">
+            <ellipse cx="60" cy="39" rx="44" ry="12" fill="#eab308" stroke="#713f12" stroke-width="2.4"/>
+            <path d="M36 86 Q60 79 84 86 L89 115 L31 115 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.4"/>
+            <path d="M51 82 L69 82 L66 115 L54 115 Z" fill="#fed7aa"/>
+            <circle cx="60" cy="59" r="24" fill="#fed7aa" stroke="#7c2d12" stroke-width="2.4"/>
+            <path d="M38 36 C38 17, 82 17, 82 36 Z" fill="#facc15" stroke="#713f12" stroke-width="2.4"/>
+            <path d="M39 32 Q60 36 81 32 L82 36 Q60 40 38 36 Z" fill="#dc2626"/>
+            <circle cx="50" cy="58" r="4.8" fill="#18181b"/>
+            <circle cx="70" cy="58" r="4.8" fill="#18181b"/>
+            <path d="M49 69 Q60 80 71 69 Z" fill="#ffffff" stroke="#7c2d12" stroke-width="1.9"/>
+          </g>
+          <text x="400" y="345" font-family="sans-serif" font-size="26" font-weight="bold" fill="#fbbf24" text-anchor="middle">Chibi Luffy — Lesson 1 Starter Activity</text>
+          <text x="400" y="382" font-family="sans-serif" font-size="15" fill="#e2e8f0" text-anchor="middle">Click to inspect in lightbox, or enable Captain Edit Mode to add your own pictures &amp; videos.</text>
+        </svg>`;
+
+        const namiCardSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+          <rect width="800" height="450" fill="#042f2e"/>
+          <circle cx="400" cy="185" r="145" fill="#14b8a6" opacity="0.22"/>
+          <g transform="translate(304, 48) scale(1.6)">
+            <path d="M30 52 Q24 88 36 106 L84 106 Q96 88 90 52 Z" fill="#f97316" stroke="#9a3412" stroke-width="2"/>
+            <path d="M40 85 Q60 79 80 85 L84 114 L36 114 Z" fill="#0d9488" stroke="#115e59" stroke-width="2"/>
+            <circle cx="60" cy="57" r="24" fill="#ffedd5" stroke="#9a3412" stroke-width="2.2"/>
+            <path d="M35 55 Q37 30 60 30 Q83 30 85 55 Q75 40 66 48 Q58 38 50 48 Q42 40 35 55 Z" fill="#f97316"/>
+            <circle cx="50" cy="57" r="4.6" fill="#0f766e"/>
+            <circle cx="70" cy="57" r="4.6" fill="#0f766e"/>
+            <path d="M53 67 Q60 73 67 67" stroke="#9a3412" stroke-width="2.2" fill="none"/>
+          </g>
+          <text x="400" y="345" font-family="sans-serif" font-size="26" font-weight="bold" fill="#5eead4" text-anchor="middle">Chibi Nami — Log Pose Navigation Activity</text>
+          <text x="400" y="382" font-family="sans-serif" font-size="15" fill="#ccfbf1" text-anchor="middle">Separate co-lead portrait ready for Lesson 1 activities.</text>
+        </svg>`;
+
+        await putMediaRecord({
+          id: 'starter-luffy-1',
+          lessonId: 1,
+          type: 'picture',
+          title: 'Chibi Luffy: Lesson 1 Kickoff',
+          description: 'Starter picture activity for Lesson 1.',
+          sourceType: 'url',
+          dataUrl: '',
+          url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(luffyCardSvg),
+          createdAt: Date.now()
+        });
+
+        await putMediaRecord({
+          id: 'starter-nami-1',
+          lessonId: 1,
+          type: 'picture',
+          title: 'Chibi Nami: Log Pose Chart',
+          description: 'Starter navigation picture for Lesson 1.',
+          sourceType: 'url',
+          dataUrl: '',
+          url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(namiCardSvg),
+          createdAt: Date.now() + 1
+        });
+
+        state.seeded = true;
+        safeSetStorage('activityPiece_v3_seeded', 'true');
+      }
+      state.media = await getAllMediaRecords();
+    }
+
+    // -------------------------------------------------------
+    // LEADS, IMU NERONA & SUPPORTING CAST CONTROLS
+    // -------------------------------------------------------
+    function setHeroSpeaker(who) {
+      state.activeLead = who === 'nami' ? 'nami' : 'luffy';
+      const luffyCard = document.getElementById('luffyPortraitCard');
+      const namiCard = document.getElementById('namiPortraitCard');
+      const btnLuffy = document.getElementById('btnLuffy');
+      const btnNami = document.getElementById('btnNami');
+
+      if (state.activeLead === 'luffy') {
+        luffyCard.className = 'w-20 h-24 sm:w-24 sm:h-28 rounded-2xl bg-gradient-to-b from-sky-200 to-amber-100 border-2 border-red-600 ring-2 ring-red-500/40 shadow-md flex flex-col items-center justify-center p-1 chibi-bob transition hover:scale-105 focus:outline-none';
+        namiCard.className = 'w-20 h-24 sm:w-24 sm:h-28 rounded-2xl bg-gradient-to-b from-teal-100 to-orange-100 border-2 border-amber-700/30 opacity-85 shadow-md flex flex-col items-center justify-center p-1 chibi-bob transition hover:scale-105 focus:outline-none';
+        btnLuffy.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-red-600 text-white shadow transition';
+        btnNami.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-900/10 text-amber-950 hover:bg-amber-900/20 transition';
+        document.getElementById('heroSpeakerName').textContent = 'Monkey D. Luffy';
+        document.getElementById('heroSpeakerRole').textContent = 'Co-Lead • Captain & Friend';
+        document.getElementById('heroDialogueText').textContent = LUFFY_QUOTES[0];
+      } else {
+        namiCard.className = 'w-20 h-24 sm:w-24 sm:h-28 rounded-2xl bg-gradient-to-b from-teal-100 to-orange-100 border-2 border-teal-700 ring-2 ring-teal-500/40 shadow-md flex flex-col items-center justify-center p-1 chibi-bob transition hover:scale-105 focus:outline-none';
+        luffyCard.className = 'w-20 h-24 sm:w-24 sm:h-28 rounded-2xl bg-gradient-to-b from-sky-200 to-amber-100 border-2 border-amber-700/30 opacity-85 shadow-md flex flex-col items-center justify-center p-1 chibi-bob transition hover:scale-105 focus:outline-none';
+        btnNami.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-700 text-white shadow transition';
+        btnLuffy.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-900/10 text-amber-950 hover:bg-amber-900/20 transition';
+        document.getElementById('heroSpeakerName').textContent = 'Nami';
+        document.getElementById('heroSpeakerRole').textContent = 'Co-Lead • Navigator & Friend';
+        document.getElementById('heroDialogueText').textContent = NAMI_QUOTES[0];
+      }
+    }
+
+    function triggerRandomLeadLine() {
+      const pool = state.activeLead === 'nami' ? NAMI_QUOTES : LUFFY_QUOTES;
+      document.getElementById('heroDialogueText').textContent = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById('imuDialogueText').textContent = IMU_QUOTES[Math.floor(Math.random() * IMU_QUOTES.length)];
+    }
+
+    function pushBackImuWithLeads() {
+      state.pushBackBoost = Math.min(40, state.pushBackBoost + 10);
+      saveMeta();
+      updateProgressBars();
+
+      const msg = state.activeLead === 'nami'
+        ? '"Nami: \'I’ve charted a clear route past Imu’s shadow! Let’s keep moving through the lessons!\'"'
+        : '"Luffy: \'Take that, Imu Nerona! We’re pushing right through to Lesson 9! Shishishi!\'"';
+      document.getElementById('heroDialogueText').textContent = msg;
+      document.getElementById('imuDialogueText').textContent = '"...Hmph. You pushed back my hold for now—but the Empty Throne still watches."';
+      if (state.currentLessonId) {
+        document.getElementById('detailImuTaunt').textContent = '"...Your push-back weakened my hold on this island!"';
+      }
+      showToast('⚡', 'Luffy & Nami’s encouragement pushed back Imu Nerona’s hold!');
+    }
+
+    function renderSupportingCast() {
+      const strip = document.getElementById('crewStrip');
+      strip.innerHTML = SUPPORTING_CAST.map((member) => `
+        <button type="button" onclick="hearCastQuote('${member.id}')" class="shrink-0 flex items-center gap-2.5 px-3 py-2 rounded-2xl bg-slate-950/90 border border-slate-700 hover:border-amber-400 transition group">
+          <div class="w-11 h-11 rounded-xl ${member.badge} p-0.5 flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform">
+            ${getChibiSvg(member.id)}
+          </div>
+          <div class="text-left pr-1">
+            <div class="text-xs font-bold text-amber-50 group-hover:text-amber-300 leading-tight">${escapeHtml(member.name)}</div>
+            <div class="text-[10px] text-slate-400 leading-tight mt-0.5">${escapeHtml(member.role)}</div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function hearCastQuote(memberId) {
+      const member = SUPPORTING_CAST.find((m) => m.id === memberId);
+      if (!member) return;
+      document.getElementById('heroSpeakerName').textContent = member.name;
+      document.getElementById('heroSpeakerRole').textContent = member.role;
+      document.getElementById('heroDialogueText').textContent = member.quote;
+      showToast('💬', `${member.name} shares guidance for your activities.`);
+    }
+
+    function updateProgressBars() {
+      document.getElementById('totalMediaCounter').textContent = String(state.media.length);
+      const clearedCount = state.clearedLessons.length;
+      document.getElementById('logPoseStatus').textContent = `${clearedCount}/9 Islands Claimed`;
+
+      const reduction = Math.min(100, clearedCount * 10 + state.pushBackBoost + Math.min(10, state.media.length * 2));
+      const remaining = Math.max(0, 100 - reduction);
+
+      document.getElementById('imuSuppressionPct').textContent = `${remaining}%`;
+      document.getElementById('imuSuppressionBar').style.width = `${remaining}%`;
+
+      const badge = document.getElementById('imuThreatBadge');
+      if (remaining === 0) {
+        badge.textContent = 'Hold Broken!';
+        badge.className = 'inline-block mt-2 text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-900/60 text-emerald-300 border border-emerald-500/50';
+      } else if (remaining < 60) {
+        badge.textContent = 'Hold Weakened';
+        badge.className = 'inline-block mt-2 text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-900/60 text-amber-200 border border-amber-500/50';
+      } else {
+        badge.textContent = 'Suppression Active';
+        badge.className = 'inline-block mt-2 text-xs font-bold px-2.5 py-1 rounded-lg bg-red-900/60 text-red-200 border border-red-600/50';
+      }
+    }
+
+    // -------------------------------------------------------
+    // LESSONS 1–9 GRID & LESSON WORKSPACE
+    // -------------------------------------------------------
+    function renderLessonsGrid() {
+      const grid = document.getElementById('lessonsGrid');
+      grid.innerHTML = state.lessons.map((lesson) => {
+        const items = state.media.filter((m) => m.lessonId === lesson.id);
+        const picCount = items.filter((m) => m.type === 'picture').length;
+        const vidCount = items.filter((m) => m.type === 'video').length;
+        const isCleared = state.clearedLessons.includes(lesson.id);
+
+        return `
+          <div onclick="openLesson(${lesson.id})" class="group cursor-pointer parchment-card rounded-2xl p-5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-3 py-1 rounded-xl bg-red-700 text-white font-pirate text-lg tracking-wider shadow-sm">
+                  Lesson ${lesson.id}
+                </span>
+                ${isCleared
+                  ? `<span class="px-2.5 py-1 rounded-full bg-emerald-700 text-white text-xs font-bold"><i class="fa-solid fa-check mr-1"></i>Cleared</span>`
+                  : `<span class="px-2.5 py-1 rounded-full bg-slate-900 text-red-400 text-[11px] font-bold border border-red-700/50"><i class="fa-solid fa-eye mr-1"></i>Imu Hold</span>`
+                }
+              </div>
+
+              <div class="text-[11px] font-extrabold uppercase tracking-widest text-amber-800 mt-2">
+                <i class="fa-solid fa-compass mr-1"></i> ${escapeHtml(lesson.island)}
+              </div>
+              <h3 class="font-pirate text-2xl text-slate-900 group-hover:text-red-700 transition mt-0.5 leading-snug">
+                ${escapeHtml(lesson.title)}
+              </h3>
+              <p class="text-xs text-amber-950/85 mt-1.5">
+                ${escapeHtml(lesson.desc)}
+              </p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-amber-800/20 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2 font-bold text-amber-950">
+                <div class="w-9 h-9 rounded-xl bg-white/80 border border-amber-700/30 p-0.5 shrink-0">
+                  ${getChibiSvg(lesson.guardianId)}
+                </div>
+                <span>${escapeHtml(lesson.guardian)}</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-1 rounded-lg bg-amber-900/15 font-bold text-amber-950">
+                  <i class="fa-solid fa-image text-red-700 mr-1"></i>${picCount}
+                </span>
+                <span class="px-2 py-1 rounded-lg bg-amber-900/15 font-bold text-amber-950">
+                  <i class="fa-solid fa-video text-teal-800 mr-1"></i>${vidCount}
+                </span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function navigateHome() {
+      state.currentLessonId = null;
+      document.getElementById('lessonDetailView').classList.add('hidden');
+      document.getElementById('lessonsGridView').classList.remove('hidden');
+      renderLessonsGrid();
+      updateProgressBars();
+    }
+
+    function openLesson(lessonId) {
+      const lesson = state.lessons.find((l) => l.id === lessonId);
+      if (!lesson) return;
+      state.currentLessonId = lessonId;
+
+      document.getElementById('lessonsGridView').classList.add('hidden');
+      document.getElementById('lessonDetailView').classList.remove('hidden');
+
+      document.getElementById('detailLessonNumber').textContent = `LESSON ${lesson.id}`;
+      document.getElementById('detailIslandName').textContent = lesson.island;
+      document.getElementById('detailLessonTitle').textContent = lesson.title;
+      document.getElementById('detailLessonDesc').textContent = lesson.desc;
+      document.getElementById('detailCrewBadge').textContent = `Ally: ${lesson.guardian}`;
+      document.getElementById('detailGuardianChibi').innerHTML = getChibiSvg(lesson.guardianId);
+      document.getElementById('detailImuMiniChibi').innerHTML = getChibiSvg('imu');
+      document.getElementById('detailImuTaunt').textContent = lesson.imuTaunt;
+
+      document.getElementById('editLessonTitleInput').value = lesson.title;
+      document.getElementById('editLessonDescInput').value = lesson.desc;
+      document.getElementById('editLessonInfoPanel').classList.toggle('hidden', !state.editMode);
+
+      updateClearedButton();
+      switchMediaTab('pictures');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateClearedButton() {
+      const btn = document.getElementById('conquerLessonBtn');
+      const cleared = state.clearedLessons.includes(state.currentLessonId);
+      if (cleared) {
+        btn.className = 'px-3.5 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs shadow transition flex items-center gap-1.5';
+        btn.innerHTML = '<i class="fa-solid fa-crown"></i> Lesson Cleared';
+      } else {
+        btn.className = 'px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs shadow transition flex items-center gap-1.5';
+        btn.innerHTML = '<i class="fa-solid fa-flag"></i> Mark Lesson Cleared';
+      }
+    }
+
+    function toggleLessonCleared() {
+      const id = state.currentLessonId;
+      if (!id) return;
+      if (state.clearedLessons.includes(id)) {
+        state.clearedLessons = state.clearedLessons.filter((x) => x !== id);
+      } else {
+        state.clearedLessons.push(id);
+        showToast('👑', `Lesson ${id} marked cleared!`);
+      }
+      saveMeta();
+      updateClearedButton();
+      updateProgressBars();
+    }
+
+    function saveLessonMetadata() {
+      const lesson = state.lessons.find((l) => l.id === state.currentLessonId);
+      if (!lesson) return;
+      const t = document.getElementById('editLessonTitleInput').value.trim();
+      const d = document.getElementById('editLessonDescInput').value.trim();
+      if (t) lesson.title = t;
+      if (d) lesson.desc = d;
+      saveMeta();
+      document.getElementById('detailLessonTitle').textContent = lesson.title;
+      document.getElementById('detailLessonDesc').textContent = lesson.desc;
+      showToast('📜', 'Lesson info saved!');
+    }
+
+    // -------------------------------------------------------
+    // PICTURES & VIDEOS TABS, CRUD, LIGHTBOX & VIDEO PLAYER
+    // -------------------------------------------------------
+    function switchMediaTab(tab) {
+      state.activeTab = tab === 'videos' ? 'videos' : 'pictures';
+      const tabPics = document.getElementById('tabPictures');
+      const tabVids = document.getElementById('tabVideos');
+      const picPanel = document.getElementById('picturesPanel');
+      const vidPanel = document.getElementById('videosPanel');
+      const ctaText = document.getElementById('addMediaCtaText');
+
+      if (state.activeTab === 'pictures') {
+        tabPics.className = 'flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition bg-amber-500 text-slate-950 shadow';
+        tabVids.className = 'flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition text-slate-300 hover:text-white';
+        picPanel.classList.remove('hidden');
+        vidPanel.classList.add('hidden');
+        ctaText.textContent = 'Add Picture Activity';
+      } else {
+        tabVids.className = 'flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition bg-amber-500 text-slate-950 shadow';
+        tabPics.className = 'flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition text-slate-300 hover:text-white';
+        vidPanel.classList.remove('hidden');
+        picPanel.classList.add('hidden');
+        ctaText.textContent = 'Add Video Activity';
+      }
+      renderLessonMedia();
+    }
+
+    function resolveMediaSrc(item) {
+      if (item.sourceType === 'file' && item.dataUrl) {
+        return item.dataUrl;
+      }
+      return item.url || '';
+    }
+
+    function renderLessonMedia() {
+      const items = state.media.filter((m) => m.lessonId === state.currentLessonId);
+      const pics = items.filter((m) => m.type === 'picture');
+      const vids = items.filter((m) => m.type === 'video');
+
+      document.getElementById('picCountBadge').textContent = String(pics.length);
+      document.getElementById('vidCountBadge').textContent = String(vids.length);
+
+      const picGrid = document.getElementById('picturesGrid');
+      if (pics.length === 0) {
+        picGrid.innerHTML = `
+          <div class="col-span-full bg-slate-900/70 border-2 border-dashed border-amber-500/30 rounded-3xl p-10 text-center space-y-2">
+            <div class="text-3xl">🖼️</div>
+            <h4 class="font-pirate text-2xl text-amber-300">No Pictures in Lesson ${state.currentLessonId} Yet</h4>
+            <p class="text-xs sm:text-sm text-slate-300">Click <span class="text-amber-400 font-bold">Add Picture Activity</span> to upload or link an image.</p>
+          </div>
+        `;
+      } else {
+        picGrid.innerHTML = pics.map((pic) => {
+          const src = resolveMediaSrc(pic);
+          return `
+            <div class="parchment-card rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg group">
+              <div>
+                <div onclick="openViewerModal('${pic.id}')" class="relative h-52 bg-slate-900 overflow-hidden cursor-pointer">
+                  <img src="${src}" alt="${escapeHtml(pic.title)}" onerror="this.src='https://placehold.co/600x400/1e293b/fbbf24?text=Activity+Picture'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                </div>
+                <div class="p-4">
+                  <h4 class="font-bold text-base text-slate-900">${escapeHtml(pic.title)}</h4>
+                  ${pic.description ? `<p class="text-xs text-amber-950/80 mt-1">${escapeHtml(pic.description)}</p>` : ''}
+                </div>
+              </div>
+              <div class="px-4 pb-3 flex items-center justify-between gap-2">
+                <button type="button" onclick="openViewerModal('${pic.id}')" class="text-xs font-bold text-red-700 hover:underline">
+                  <i class="fa-solid fa-expand mr-1"></i> View Picture
+                </button>
+                ${state.editMode ? `
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="openEditMediaModal('${pic.id}')" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition">
+                      <i class="fa-solid fa-pen"></i> Edit
+                    </button>
+                    <button type="button" onclick="deleteMediaItem('${pic.id}')" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition">
+                      <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const vidGrid = document.getElementById('videosGrid');
+      if (vids.length === 0) {
+        vidGrid.innerHTML = `
+          <div class="col-span-full bg-slate-900/70 border-2 border-dashed border-amber-500/30 rounded-3xl p-10 text-center space-y-2">
+            <div class="text-3xl">🎬</div>
+            <h4 class="font-pirate text-2xl text-amber-300">No Videos in Lesson ${state.currentLessonId} Yet</h4>
+            <p class="text-xs sm:text-sm text-slate-300">Click <span class="text-amber-400 font-bold">Add Video Activity</span> to upload a video file or paste a video/YouTube link.</p>
+          </div>
+        `;
+      } else {
+        vidGrid.innerHTML = vids.map((vid) => {
+          const isYt = vid.sourceType === 'url' && isYoutubeUrl(vid.url);
+          return `
+            <div class="parchment-card rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">
+              <div>
+                <div onclick="openViewerModal('${vid.id}')" class="relative h-52 bg-slate-950 flex flex-col items-center justify-center cursor-pointer group overflow-hidden">
+                  <div class="w-16 h-16 rounded-full bg-red-600 group-hover:bg-amber-500 text-white group-hover:text-slate-950 flex items-center justify-center shadow-2xl transition transform group-hover:scale-110">
+                    <i class="fa-solid fa-play text-2xl ml-1"></i>
+                  </div>
+                  <span class="mt-3 text-xs font-bold uppercase tracking-wider text-amber-300">
+                    ${isYt ? 'YouTube Video • Click to Play' : 'Video Activity • Click to Play'}
+                  </span>
+                </div>
+                <div class="p-4">
+                  <h4 class="font-bold text-base text-slate-900">${escapeHtml(vid.title)}</h4>
+                  ${vid.description ? `<p class="text-xs text-amber-950/80 mt-1">${escapeHtml(vid.description)}</p>` : ''}
+                </div>
+              </div>
+              <div class="px-4 pb-3 flex items-center justify-between gap-2">
+                <button type="button" onclick="openViewerModal('${vid.id}')" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-bold transition">
+                  <i class="fa-solid fa-play mr-1"></i> Play Video
+                </button>
+                ${state.editMode ? `
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="openEditMediaModal('${vid.id}')" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition">
+                      <i class="fa-solid fa-pen"></i> Edit
+                    </button>
+                    <button type="button" onclick="deleteMediaItem('${vid.id}')" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition">
+                      <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function toggleEditMode() {
+      state.editMode = !state.editMode;
+      const btn = document.getElementById('editModeBtn');
+      const icon = document.getElementById('editModeIcon');
+      const label = document.getElementById('editModeLabel');
+
+      if (state.editMode) {
+        btn.className = 'flex items-center gap-2 px-3.5 py-2 rounded-xl border font-bold text-sm transition active:scale-95 bg-red-700 border-amber-400 text-white shadow-lg';
+        icon.className = 'fa-solid fa-unlock text-amber-300';
+        label.textContent = 'Captain Edit ON';
+        showToast('🏴‍☠️', 'Captain Edit Mode ON: add, edit, or delete activities.');
+      } else {
+        btn.className = 'flex items-center gap-2 px-3.5 py-2 rounded-xl border font-bold text-sm transition active:scale-95 bg-slate-800/90 border-slate-600 text-slate-200 hover:border-amber-400';
+        icon.className = 'fa-solid fa-lock text-amber-400';
+        label.textContent = 'Tester Mode';
+        showToast('🧭', 'Tester Mode ON.');
+      }
+
+      if (state.currentLessonId) {
+        document.getElementById('editLessonInfoPanel').classList.toggle('hidden', !state.editMode);
+        renderLessonMedia();
+      }
+    }
+
+    function openAddMediaModal() {
+      if (!state.editMode) toggleEditMode();
+      const isPic = state.activeTab === 'pictures';
+      document.getElementById('editingMediaIdInput').value = '';
+      document.getElementById('modalMediaBadge').textContent = isPic ? 'Picture' : 'Video';
+      document.getElementById('modalLessonBadge').textContent = `Lesson ${state.currentLessonId}`;
+      document.getElementById('addMediaModalTitle').textContent = isPic ? 'Add Activity Picture' : 'Add Activity Video';
+      document.getElementById('submitMediaBtn').innerHTML = '<i class="fa-solid fa-check"></i> Save Activity';
+
+      const fileInput = document.getElementById('mediaFileInput');
+      fileInput.accept = isPic ? 'image/*' : 'video/*';
+      document.getElementById('fileDropText').textContent = isPic
+        ? 'Click to select a picture file (JPG, PNG, WEBP, GIF)'
+        : 'Click to select a video file (MP4, WebM, MOV)';
+
+      document.getElementById('addMediaForm').reset();
+      document.getElementById('editingMediaIdInput').value = '';
+      state.pendingDataUrl = '';
+      document.getElementById('fileSelectedName').textContent = '';
+      setMediaSourceMode('file');
+      document.getElementById('addMediaModal').classList.remove('hidden');
+    }
+
+    function openEditMediaModal(mediaId) {
+      const item = state.media.find((m) => m.id === mediaId);
+      if (!item) return;
+      if (!state.editMode) toggleEditMode();
+
+      const isPic = item.type === 'picture';
+      document.getElementById('editingMediaIdInput').value = item.id;
+      document.getElementById('modalMediaBadge').textContent = isPic ? 'Edit Picture' : 'Edit Video';
+      document.getElementById('modalLessonBadge').textContent = `Lesson ${item.lessonId}`;
+      document.getElementById('addMediaModalTitle').textContent = isPic ? 'Edit Activity Picture' : 'Edit Activity Video';
+      document.getElementById('submitMediaBtn').innerHTML = '<i class="fa-solid fa-check"></i> Update Activity';
+
+      const fileInput = document.getElementById('mediaFileInput');
+      fileInput.accept = isPic ? 'image/*' : 'video/*';
+      document.getElementById('fileDropText').textContent = 'Optional: select a new file to replace the current one';
+
+      document.getElementById('mediaTitleInput').value = item.title || '';
+      document.getElementById('mediaDescInput').value = item.description || '';
+      document.getElementById('mediaUrlInput').value = item.sourceType === 'url' ? (item.url || '') : '';
+      state.pendingDataUrl = '';
+      document.getElementById('fileSelectedName').textContent = item.sourceType === 'file' ? 'Keeping current uploaded file unless replaced' : '';
+      setMediaSourceMode(item.sourceType === 'url' ? 'url' : 'file');
+      document.getElementById('addMediaModal').classList.remove('hidden');
+    }
+
+    function closeAddMediaModal() {
+      document.getElementById('addMediaModal').classList.add('hidden');
+    }
+
+    function setMediaSourceMode(mode) {
+      state.sourceMode = mode === 'url' ? 'url' : 'file';
+      const fileBtn = document.getElementById('srcFileBtn');
+      const urlBtn = document.getElementById('srcUrlBtn');
+      const fileSec = document.getElementById('fileInputSection');
+      const urlSec = document.getElementById('urlInputSection');
+
+      if (state.sourceMode === 'file') {
+        fileBtn.className = 'py-2 rounded-lg text-xs font-bold bg-amber-600 text-white shadow transition';
+        urlBtn.className = 'py-2 rounded-lg text-xs font-bold text-amber-950 hover:bg-amber-900/10 transition';
+        fileSec.classList.remove('hidden');
+        urlSec.classList.add('hidden');
+      } else {
+        urlBtn.className = 'py-2 rounded-lg text-xs font-bold bg-amber-600 text-white shadow transition';
+        fileBtn.className = 'py-2 rounded-lg text-xs font-bold text-amber-950 hover:bg-amber-900/10 transition';
+        urlSec.classList.remove('hidden');
+        fileSec.classList.add('hidden');
+      }
+    }
+
+    function handleFileSelection(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        state.pendingDataUrl = String(ev.target.result || '');
+        const mb = (file.size / (1024 * 1024)).toFixed(2);
+        document.getElementById('fileSelectedName').textContent = `Loaded: ${file.name} (${mb} MB)`;
+      };
+      reader.onerror = function () {
+        showToast('❌', 'Could not read that file.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function handleMediaSubmit(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editingMediaIdInput').value.trim();
+      const existing = editId ? state.media.find((m) => m.id === editId) : null;
+      const title = document.getElementById('mediaTitleInput').value.trim();
+      const description = document.getElementById('mediaDescInput').value.trim();
+      const type = existing ? existing.type : (state.activeTab === 'videos' ? 'video' : 'picture');
+      const lessonId = existing ? existing.lessonId : state.currentLessonId;
+
+      if (!title) {
+        showToast('⚠️', 'Please enter an activity title.');
+        return;
+      }
+
+      const record = {
+        id: existing ? existing.id : ('act-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7)),
+        lessonId: lessonId,
+        type: type,
+        title: title,
+        description: description,
+        sourceType: state.sourceMode,
+        dataUrl: '',
+        url: '',
+        createdAt: existing ? existing.createdAt : Date.now()
+      };
+
+      if (state.sourceMode === 'file') {
+        if (state.pendingDataUrl) {
+          record.dataUrl = state.pendingDataUrl;
+        } else if (existing && existing.sourceType === 'file' && existing.dataUrl) {
+          record.dataUrl = existing.dataUrl;
+        } else {
+          showToast('⚠️', 'Please choose a file from your device.');
+          return;
+        }
+      } else {
+        const urlVal = document.getElementById('mediaUrlInput').value.trim();
+        if (!urlVal) {
+          showToast('⚠️', 'Please enter a valid URL.');
+          return;
+        }
+        record.url = urlVal;
+      }
+
+      await putMediaRecord(record);
+      state.media = await getAllMediaRecords();
+      closeAddMediaModal();
+      renderLessonMedia();
+      updateProgressBars();
+      showToast('✅', existing ? 'Activity updated!' : 'Activity added to lesson!');
+    }
+
+    async function deleteMediaItem(id) {
+      await removeMediaRecord(id);
+      state.media = await getAllMediaRecords();
+      renderLessonMedia();
+      updateProgressBars();
+      showToast('🗑️', 'Activity deleted.');
+    }
+
+    function openViewerModal(mediaId) {
+      const item = state.media.find((m) => m.id === mediaId);
+      if (!item) return;
+
+      document.getElementById('viewerTypeBadge').textContent = item.type === 'picture' ? 'Picture' : 'Video';
+      document.getElementById('viewerTitle').textContent = item.title;
+      document.getElementById('viewerDesc').textContent = item.description || `Lesson ${item.lessonId} activity.`;
+
+      const stage = document.getElementById('viewerMediaStage');
+      stage.innerHTML = '';
+      const src = resolveMediaSrc(item);
+
+      if (item.type === 'picture') {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = item.title;
+        img.className = 'max-h-[70vh] max-w-full rounded-xl shadow-2xl object-contain';
+        img.onerror = function () {
+          img.src = 'https://placehold.co/800x500/1e293b/fbbf24?text=Unable+to+Load+Image';
+        };
+        stage.appendChild(img);
+      } else if (item.sourceType === 'url' && isYoutubeUrl(item.url)) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'w-full aspect-video max-h-[70vh]';
+        const iframe = document.createElement('iframe');
+        iframe.src = convertToYoutubeEmbed(item.url);
+        iframe.className = 'w-full h-full rounded-xl';
+        iframe.frameBorder = '0';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        wrapper.appendChild(iframe);
+        stage.appendChild(wrapper);
+      } else {
+        const video = document.createElement('video');
+        video.src = src;
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.className = 'max-h-[70vh] w-full rounded-xl bg-black shadow-2xl';
+        stage.appendChild(video);
+      }
+
+      document.getElementById('viewerModal').classList.remove('hidden');
+    }
+
+    function closeViewerModal() {
+      document.getElementById('viewerMediaStage').innerHTML = '';
+      document.getElementById('viewerModal').classList.add('hidden');
+    }
+
+    // -------------------------------------------------------
+    // REAL QR CODE MATRIX ENCODER (VERSION 2-L + FALLBACK)
+    // -------------------------------------------------------
+    function buildQrMatrixVersion2L(text) {
+      // Version 2 has 25x25 modules; Low EC level capacity is 32 data bytes + 16 EC bytes = 48 codewords
+      const size = 25;
+      const matrix = Array.from({ length: size }, () => Array(size).fill(null));
+      const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+      function setModule(r, c, dark, isReserved) {
+        if (r >= 0 && r < size && c >= 0 && c < size) {
+          matrix[r][c] = Boolean(dark);
+          if (isReserved) reserved[r][c] = true;
+        }
+      }
+
+      function drawFinder(topR, topC) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = topR + r;
+            const cc = topC + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            const inOuter = r === 0 || r === 6 || c === 0 || c === 6;
+            const inInner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            const isBorderSep = r === -1 || r === 7 || c === -1 || c === 7;
+            setModule(rr, cc, !isBorderSep && (inOuter || inInner), true);
+          }
+        }
+      }
+
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
+
+      // Alignment pattern at (18, 18) for Version 2
+      const ar = 18;
+      const ac = 18;
+      for (let r = -2; r <= 2; r++) {
+        for (let c = -2; c <= 2; c++) {
+          const dark = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
+          setModule(ar + r, ac + c, dark, true);
+        }
+      }
+
+      // Timing patterns
+      for (let i = 8; i < size - 8; i++) {
+        const dark = i % 2 === 0;
+        setModule(6, i, dark, true);
+        setModule(i, 6, dark, true);
+      }
+
+      // Dark module at (4*2 + 9, 8) = (17, 8)
+      setModule(17, 8, true, true);
+
+      // Reserve format info areas
+      for (let i = 0; i < 9; i++) {
+        if (i < size) {
+          reserved[8][i] = true;
+          reserved[i][8] = true;
+        }
+      }
+      for (let i = 0; i < 8; i++) {
+        reserved[8][size - 1 - i] = true;
+        reserved[size - 1 - i][8] = true;
+      }
+
+      // Encode text into UTF-8 bytes (capped to 30 bytes for Version 2-L)
+      const encoder = new TextEncoder();
+      const rawBytes = Array.from(encoder.encode(text)).slice(0, 30);
+
+      // Bit stream: Byte mode (0100) + 8-bit count + bytes + terminator + pad
+      const bits = [];
+      function pushBits(val, len) {
+        for (let i = len - 1; i >= 0; i--) {
+          bits.push((val >>> i) & 1);
+        }
+      }
+
+      pushBits(0b0100, 4);
+      pushBits(rawBytes.length, 8);
+      for (let i = 0; i < rawBytes.length; i++) {
+        pushBits(rawBytes[i], 8);
+      }
+      const maxDataBits = 32 * 8;
+      const termLen = Math.min(4, Math.max(0, maxDataBits - bits.length));
+      pushBits(0, termLen);
+      while (bits.length % 8 !== 0) {
+        bits.push(0);
+      }
+      const padBytes = [0xec, 0x11];
+      let padIdx = 0;
+      while (bits.length < maxDataBits) {
+        pushBits(padBytes[padIdx % 2], 8);
+        padIdx += 1;
+      }
+
+      const dataCodewords = [];
+      for (let i = 0; i < maxDataBits; i += 8) {
+        let byte = 0;
+        for (let b = 0; b < 8; b++) {
+          byte = (byte << 1) | bits[i + b];
+        }
+        dataCodewords.push(byte);
+      }
+
+      // GF(256) Reed-Solomon generator for 16 EC codewords
+      const gfExp = Array(512).fill(0);
+      const gfLog = Array(256).fill(0);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        gfExp[i] = x;
+        gfLog[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) {
+        gfExp[i] = gfExp[i - 255];
+      }
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return gfExp[(gfLog[a] + gfLog[b]) % 255];
+      }
+
+      const ecLen = 16;
+      let gen = [1];
+      for (let i = 0; i < ecLen; i++) {
+        const nextGen = Array(gen.length + 1).fill(0);
+        const factor = gfExp[i];
+        for (let j = 0; j < gen.length; j++) {
+          nextGen[j] ^= gen[j];
+          nextGen[j + 1] ^= gfMul(gen[j], factor);
+        }
+        gen = nextGen;
+      }
+
+      const ecc = Array(ecLen).fill(0);
+      for (let i = 0; i < dataCodewords.length; i++) {
+        const lead = dataCodewords[i] ^ ecc[0];
+        for (let j = 0; j < ecLen - 1; j++) {
+          ecc[j] = ecc[j + 1] ^ gfMul(gen[j + 1], lead);
+        }
+        ecc[ecLen - 1] = gfMul(gen[ecLen], lead);
+      }
+
+      const allCodewords = dataCodewords.concat(ecc);
+      const streamBits = [];
+      for (let i = 0; i < allCodewords.length; i++) {
+        for (let b = 7; b >= 0; b--) {
+          streamBits.push((allCodewords[i] >>> b) & 1);
+        }
+      }
+
+      // Place bits upward/downward in 2-column strips (mask 0: (r + c) % 2 === 0)
+      let bitCursor = 0;
+      let dirUp = true;
+      for (let col = size - 1; col >= 1; col -= 2) {
+        if (col === 6) col = 5;
+        for (let step = 0; step < size; step++) {
+          const r = dirUp ? (size - 1 - step) : step;
+          for (let offset = 0; offset < 2; offset++) {
+            const c = col - offset;
+            if (!reserved[r][c]) {
+              const rawBit = bitCursor < streamBits.length ? streamBits[bitCursor] : 0;
+              bitCursor += 1;
+              const masked = ((r + c) % 2 === 0) ? (rawBit ^ 1) : rawBit;
+              matrix[r][c] = masked === 1;
+            }
+          }
+        }
+        dirUp = !dirUp;
+      }
+
+      // Format info for Level L (01) and Mask 0 (000) -> 15-bit BCH sequence
+      const formatBits = [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0];
+      const topLeftCoords = [
+        [0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [7, 8], [8, 8],
+        [8, 7], [8, 5], [8, 4], [8, 3], [8, 2], [8, 1], [8, 0]
+      ];
+      for (let i = 0; i < 15; i++) {
+        const [r, c] = topLeftCoords[i];
+        matrix[r][c] = formatBits[i] === 1;
+      }
+      for (let i = 0; i < 8; i++) {
+        matrix[size - 1 - i][8] = formatBits[i] === 1;
+      }
+      for (let i = 0; i < 7; i++) {
+        matrix[8][size - 7 + i] = formatBits[8 + i] === 1;
+      }
+
+      return matrix;
+    }
+
+    function openQrModal() {
+      const input = document.getElementById('qrUrlInput');
+      if (!input.value) {
+        const loc = window.location && window.location.href && window.location.href.startsWith('http')
+          ? window.location.href
+          : 'https://activity-piece.grandline.edu';
+        input.value = loc;
+      }
+      regenerateQrCode();
+      document.getElementById('qrModal').classList.remove('hidden');
+    }
+
+    function closeQrModal() {
+      document.getElementById('qrModal').classList.add('hidden');
+    }
+
+    function regenerateQrCode() {
+      const container = document.getElementById('qrcodeContainer');
+      const text = document.getElementById('qrUrlInput').value.trim() || 'https://activity-piece.grandline.edu';
+      container.innerHTML = '';
+
+      const matrix = buildQrMatrixVersion2L(text);
+      const count = matrix.length;
+      const quietZone = 2;
+      const totalCells = count + quietZone * 2;
+      const cellPx = 8;
+      const canvas = document.createElement('canvas');
+      canvas.width = totalCells * cellPx;
+      canvas.height = totalCells * cellPx;
+      canvas.className = 'w-[200px] h-[200px]';
+
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#061529';
+
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (matrix[r][c]) {
+            ctx.fillRect((c + quietZone) * cellPx, (r + quietZone) * cellPx, cellPx, cellPx);
+          }
+        }
+      }
+      container.appendChild(canvas);
+    }
+
+    function copyShareUrl() {
+      const input = document.getElementById('qrUrlInput');
+      input.select();
+      input.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        // Ignore in restricted frames
+      }
+      const feedback = document.getElementById('copyFeedback');
+      feedback.classList.remove('hidden');
+      setTimeout(() => feedback.classList.add('hidden'), 2200);
+    }
+
+    function downloadQrImage() {
+      const canvas = document.querySelector('#qrcodeContainer canvas');
+      if (!canvas) return;
+      const link = document.createElement('a');
+      link.href = canvas.toDataURL('image/png');
+      link.download = 'Activity-Piece-QR.png';
+      link.click();
+      showToast('📥', 'QR Code PNG downloaded!');
+    }
+
+    // -------------------------------------------------------
+    // HELPERS & INITIALIZATION
+    // -------------------------------------------------------
+    function isYoutubeUrl(url) {
+      return /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)/i.test(url || '');
+    }
+
+    function convertToYoutubeEmbed(url) {
+      const m = (url || '').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}?autoplay=1` : (url || '');
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    let toastTimer = null;
+    function showToast(icon, message) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastIcon').textContent = icon;
+      document.getElementById('toastMessage').textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.add('hidden'), 3000);
+    }
+
+    async function initApp() {
+      try {
+        loadSavedMeta();
+        document.getElementById('luffyLeadSvg').innerHTML = getChibiSvg('luffy');
+        document.getElementById('namiLeadSvg').innerHTML = getChibiSvg('nami');
+        document.getElementById('imuChibiStage').innerHTML = getChibiSvg('imu');
+        setHeroSpeaker('luffy');
+        renderSupportingCast();
+        await openMediaDb();
+        await seedStarterMedia();
+        renderLessonsGrid();
+        updateProgressBars();
+      } catch (err) {
+        showRuntimeError('Initialization error: ' + (err && err.message ? err.message : String(err)));
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
