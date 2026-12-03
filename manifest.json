@@ -1,0 +1,236 @@
+[
+  {
+    "lessonId": 1,
+    "type": "picture",
+    "title": "QUADRAT METHOD",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-1/001_QUADRAT_METHOD.jpg"
+  },
+  {
+    "lessonId": 1,
+    "type": "picture",
+    "title": "QUADRAT METHOD",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-1/002_QUADRAT_METHOD.jpg"
+  },
+  {
+    "lessonId": 1,
+    "type": "picture",
+    "title": "QUADRAT METHOD",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-1/003_QUADRAT_METHOD.jpg"
+  },
+  {
+    "lessonId": 1,
+    "type": "video",
+    "title": "DOCUMENTATION",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-1/004_DOCUMENTATION.mp4"
+  },
+  {
+    "lessonId": 7,
+    "type": "picture",
+    "title": "LESSON 7 MODULE",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-7/005_LESSON_7_MODULE.jpg"
+  },
+  {
+    "lessonId": 6,
+    "type": "picture",
+    "title": "LESSON 6 MODULE",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-6/006_LESSON_6_MODULE.jpg"
+  },
+  {
+    "lessonId": 6,
+    "type": "picture",
+    "title": "LESSON 6 MODULE",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-6/007_LESSON_6_MODULE.jpg"
+  },
+  {
+    "lessonId": 5,
+    "type": "picture",
+    "title": "WHAT'S THE EVIDENCE?",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-5/008_WHAT_S_THE_EVIDENCE_.jpg"
+  },
+  {
+    "lessonId": 5,
+    "type": "picture",
+    "title": "WHAT'S THE EVIDENCE?",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-5/009_WHAT_S_THE_EVIDENCE_.png"
+  },
+  {
+    "lessonId": 5,
+    "type": "picture",
+    "title": "DOCUMENTATION",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-5/010_DOCUMENTATION.png"
+  },
+  {
+    "lessonId": 4,
+    "type": "picture",
+    "title": "NEY TEAM (GROUP 4)",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-4/011_NEY_TEAM_GROUP_4_.png"
+  },
+  {
+    "lessonId": 4,
+    "type": "picture",
+    "title": "BENEFICIAL OR RISKY?",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-4/012_BENEFICIAL_OR_RISKY_.jpg"
+  },
+  {
+    "lessonId": 4,
+    "type": "picture",
+    "title": "BENEFICIAL OR RISKY?",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-4/013_BENEFICIAL_OR_RISKY_.jpg"
+  },
+  {
+    "lessonId": 4,
+    "type": "picture",
+    "title": "IMPACTS OF BIOTECHNOLOGY",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-4/014_IMPACTS_OF_BIOTECHNOLOGY.jpg"
+  },
+  {
+    "lessonId": 3,
+    "type": "picture",
+    "title": "ARTICLES",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-3/015_ARTICLES.png"
+  },
+  {
+    "lessonId": 3,
+    "type": "video",
+    "title": "OBB for IN VITRO",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-3/016_OBB_for_IN_VITRO.mp4"
+  },
+  {
+    "lessonId": 3,
+    "type": "video",
+    "title": "BASE FOR ALL for IN VITRO",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-3/017_BASE_FOR_ALL_for_IN_VITRO.mp4"
+  },
+  {
+    "lessonId": 3,
+    "type": "video",
+    "title": "SPECIAL GUEST for IN VITRO",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-3/018_SPECIAL_GUEST_for_IN_VITRO.mp4"
+  },
+  {
+    "lessonId": 3,
+    "type": "video",
+    "title": "MOTHER for IN VITRO",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-3/019_MOTHER_for_IN_VITRO.mp4"
+  },
+  {
+    "lessonId": 3,
+    "type": "video",
+    "title": "ATE KIM for IN VITRO",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-3/020_ATE_KIM_for_IN_VITRO.mp4"
+  },
+  {
+    "lessonId": 3,
+    "type": "video",
+    "title": "DR. COOPER for IN VITRO",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-3/021_DR_COOPER_for_IN_VITRO.mp4"
+  },
+  {
+    "lessonId": 3,
+    "type": "video",
+    "title": "OBB FINAL for IN VITRO",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-3/022_OBB_FINAL_for_IN_VITRO.mp4"
+  },
+  {
+    "lessonId": 2,
+    "type": "picture",
+    "title": "CHEESE (GROUP 4)",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-2/023_CHEESE_GROUP_4_.jpg"
+  },
+  {
+    "lessonId": 2,
+    "type": "picture",
+    "title": "CHEESE PART 2 (GROUP 4)",
+    "description": "",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-2/024_CHEESE_PART_2_GROUP_4_.jpg"
+  },
+  {
+    "lessonId": 1,
+    "type": "picture",
+    "title": "POPULATION GROWTH AND CARRYING CAPACITY",
+    "description": "Starter picture activity for Lesson 1.",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-1/025_POPULATION_GROWTH_AND_CARRYING_CAPACITY.jpg"
+  },
+  {
+    "lessonId": 1,
+    "type": "picture",
+    "title": "POPULATION GROWTH AND CARRYING CAPACITY",
+    "description": "Starter navigation picture for Lesson 1.",
+    "sourceType": "file",
+    "url": "",
+    "path": "media/lesson-1/026_POPULATION_GROWTH_AND_CARRYING_CAPACITY.jpg"
+  }
+]
