@@ -1312,6 +1312,11 @@
           ...item,
           id: `shared-media-${index + 1}`,
           sourceType: 'shared',
+          // GitHub repo stores lesson 3 files in the root; other lessons
+          // are inside lesson-N folders (not inside a media/ folder).
+          path: item.lessonId === 3
+            ? item.path.split('/').pop()
+            : item.path.replace(/^media\//, ''),
           dataUrl: '',
           url: ''
         }));
